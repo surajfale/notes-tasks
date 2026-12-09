@@ -12,13 +12,17 @@ module.exports = [
       globals: { ...globals.node },
     },
     rules: {
-      // Lint had no config until the ESLint 10 upgrade, so these pre-existing
-      // findings are warnings for now; promote to 'error' once cleaned up.
       // Express error handlers need the 4-arg signature even if `next` is unused.
-      'no-unused-vars': ['warn', { args: 'after-used', argsIgnorePattern: '^(_|next$)', caughtErrors: 'none' }],
-      'no-useless-escape': 'warn',
-      'preserve-caught-error': 'warn',
+      'no-unused-vars': ['error', { args: 'after-used', argsIgnorePattern: '^(_|next$)', caughtErrors: 'none' }],
     },
+  },
+  {
+    // Ollama errors are axios errors, and their config holds the API key in
+    // the Authorization header. winston's format.errors() serializes `cause`,
+    // so attaching it would put the key in the logs. The service logs the
+    // safe fields itself and throws a fresh error on purpose.
+    files: ['src/services/ollamaService.js'],
+    rules: { 'preserve-caught-error': 'off' },
   },
   {
     files: ['src/**/*.test.js'],

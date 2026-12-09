@@ -18,7 +18,7 @@ const notificationPreferenceSchema = new mongoose.Schema(
       validate: {
         validator: function(v) {
           // Basic timezone validation - accepts common timezone formats
-          return /^[A-Za-z_\/]+$/.test(v) || v === 'UTC';
+          return /^[A-Za-z_/]+$/.test(v) || v === 'UTC';
         },
         message: 'Please provide a valid timezone'
       }

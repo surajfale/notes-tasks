@@ -37,7 +37,7 @@ class EmailTemplateService {
       return templateContent;
     } catch (error) {
       logger.error(`Failed to load email template ${templateName}:`, error.message);
-      throw new Error(`Template ${templateName} not found`);
+      throw new Error(`Template ${templateName} not found`, { cause: error });
     }
   }
 
@@ -244,7 +244,7 @@ class EmailTemplateService {
       
     } catch (error) {
       logger.error('Failed to generate task notification email:', error.message);
-      throw new Error(`Failed to generate email: ${error.message}`);
+      throw new Error(`Failed to generate email: ${error.message}`, { cause: error });
     }
   }
 
@@ -391,7 +391,7 @@ If you didn't create this account, please contact us at ${supportEmail}
       
     } catch (error) {
       logger.error('Failed to generate welcome email:', error);
-      throw new Error(`Failed to generate email: ${error.message}`);
+      throw new Error(`Failed to generate email: ${error.message}`, { cause: error });
     }
   }
   /**
@@ -455,7 +455,7 @@ Notes & Tasks. All rights reserved.
 
     } catch (error) {
       logger.error('Failed to generate password reset email:', error);
-      throw new Error(`Failed to generate email: ${error.message}`);
+      throw new Error(`Failed to generate email: ${error.message}`, { cause: error });
     }
   }
 }

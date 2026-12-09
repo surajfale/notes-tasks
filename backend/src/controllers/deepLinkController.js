@@ -7,7 +7,7 @@ const logger = require('../utils/logger');
 const handleTaskDeepLink = async (req, res) => {
   try {
     // User and task are already validated by authenticateDeepLink middleware
-    const { user, task, deepLinkToken } = req;
+    const { user, task } = req;
     
     // Log the deep link access for analytics
     logger.info('Deep link accessed', {
@@ -57,7 +57,7 @@ const handleTaskDeepLink = async (req, res) => {
  */
 const checkTaskDeepLink = async (req, res) => {
   try {
-    const { user, task, isAuthenticated } = req;
+    const { task, isAuthenticated } = req;
     
     if (!isAuthenticated) {
       // User needs to login first
