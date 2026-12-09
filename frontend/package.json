@@ -12,9 +12,11 @@
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
     "generate:icons": "node generate-pwa-icons.js",
-    "create:base-icon": "node create-base-icon.js"
+    "create:base-icon": "node create-base-icon.js",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@sveltejs/adapter-static": "^4.0.1",
     "@sveltejs/kit": "^3.5.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
