@@ -1,4 +1,4 @@
-import { tasksRepository } from '$lib/repositories/tasks.repository';
+import { tasksRepository } from '#lib/repositories/tasks.repository.ts';
 import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
 
@@ -11,8 +11,6 @@ export const load: PageLoad = async ({ params }) => {
       task
     };
   } catch (err: any) {
-    throw error(404, {
-      message: 'Task not found'
-    });
+    throw error(404, 'Task not found');
   }
 };

@@ -6,15 +6,15 @@
    * button. Tags/list assignment stay on the full editor page (linked from
    * here) since this is meant to stay a fast reading/writing surface.
    */
-  import Modal from '$lib/components/ui/Modal.svelte';
-  import Button from '$lib/components/ui/Button.svelte';
-  import Input from '$lib/components/ui/Input.svelte';
-  import MarkdownEditor from '$lib/components/ui/MarkdownEditor.svelte';
-  import MarkdownRenderer from '$lib/components/ui/MarkdownRenderer.svelte';
-  import Tag from '$lib/components/ui/Tag.svelte';
-  import { notesStore } from '$lib/stores/notes';
-  import { aiRepository } from '$lib/repositories/ai.repository';
-  import type { Note } from '$lib/types/note';
+  import Modal from '#lib/components/ui/Modal.svelte';
+  import Button from '#lib/components/ui/Button.svelte';
+  import Input from '#lib/components/ui/Input.svelte';
+  import MarkdownEditor from '#lib/components/ui/MarkdownEditor.svelte';
+  import MarkdownRenderer from '#lib/components/ui/MarkdownRenderer.svelte';
+  import Tag from '#lib/components/ui/Tag.svelte';
+  import { notesStore } from '#lib/stores/notes.ts';
+  import { aiRepository } from '#lib/repositories/ai.repository.ts';
+  import type { Note } from '#lib/types/note.ts';
 
   export let note: Note;
   export let open = false;

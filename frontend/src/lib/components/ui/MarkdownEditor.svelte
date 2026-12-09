@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { escapeHtml, renderLinks } from '$lib/utils/markdownSafety';
+  import { escapeHtml, renderLinks } from '#lib/utils/markdownSafety.ts';
   import { onMount } from 'svelte';
-  import '$lib/components/tactile/neumorphic.css';
+  import '#lib/components/tactile/neumorphic.css';
 
   export let value: string = '';
   export let placeholder: string = 'Enter text...';

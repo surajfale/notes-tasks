@@ -58,6 +58,12 @@ AI enhancement (`aiController.js` → `ollamaService.js`) is a stateless passthr
 ### Frontend: repository + store pattern, offline-first (`frontend/src/lib/`)
 Data flows one way through layers: **components** → **stores** (`stores/*.ts`, Svelte writables/derived) → **repositories** (`repositories/*.repository.ts`) → **API client** (`api/client.ts`, attaches JWT). Components never call `fetch`/repositories directly bypassing the store layer, and repositories never touch the DOM.
 
+SvelteKit 3 / Vite 8 conventions:
+- Import from `#lib/...` (a `package.json` subpath import) with the file extension, e.g. `#lib/stores/auth.ts`. The old `$lib` alias is gone.
+- SvelteKit options (adapter, preprocess, prerender) live in `sveltekit({...})` in `frontend/vite.config.ts`. There is no `svelte.config.js`.
+- Use `page` from `$app/state` in runes components. Legacy components (`$:`/`export let`) use `#lib/stores/page.ts`, a lazy store wrapper, because `$app/stores` was removed.
+- Don't add custom Rolldown chunk groups (`codeSplitting`/`manualChunks`). They stopped SvelteKit's error page from loading, and every failed page load then reloaded the page forever.
+
 Offline is not a fallback bolted on top — it's the primary write path:
 1. A mutation (create/update/delete note/task/list) is written to IndexedDB (`storage/offline.ts`) first, marked `pending`.
 2. `storage/sync.ts` (`syncService`) listens for `online`/`offline` browser events and also polls every 30s while online. When online and idle, it drains the pending queue, syncing **lists before notes/tasks** (notes/tasks can reference a `listId`), with per-item exponential backoff + jitter on failure (`RETRY_CONFIG`, max 5 retries).

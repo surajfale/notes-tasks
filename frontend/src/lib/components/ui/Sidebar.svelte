@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { page } from '$app/stores';
-  import '$lib/components/tactile/neumorphic.css';
+  import { page } from '#lib/stores/page.ts';
+  import '#lib/components/tactile/neumorphic.css';
 
   export let open = true;
   export let onClose: (() => void) | undefined = undefined;
@@ -57,8 +57,18 @@
           on:click={onClose}
           aria-label="Close sidebar"
         >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            ></path>
           </svg>
         </button>
       {/if}
@@ -85,17 +95,15 @@
       </ul>
 
       {#if $$slots.lists}
-        <div class="mt-6">
-          <slot name="lists" />
-        </div>
+        <div class="mt-6"><slot name="lists"></slot></div>
       {/if}
     </nav>
 
     <!-- Footer -->
     {#if $$slots.footer}
-      <div class="px-4 py-4 border-t border-stone-200 dark:border-stone-800">
-        <slot name="footer" />
-      </div>
+      <div
+        class="px-4 py-4 border-t border-stone-200 dark:border-stone-800"
+      ><slot name="footer"></slot></div>
     {/if}
   </div>
 </aside>

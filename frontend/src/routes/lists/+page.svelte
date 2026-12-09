@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { listsStore } from '$lib/stores/lists';
-  import Button from '$lib/components/ui/Button.svelte';
-  import ListCard from '$lib/components/lists/ListCard.svelte';
-  import ListCreationModal from '$lib/components/lists/ListCreationModal.svelte';
-  import { LoadingOverlay, ErrorMessage, PageHeader, EmptyState } from '$lib/components/ui';
-  import type { List, CreateListData, UpdateListData } from '$lib/types/list';
+  import { listsStore } from '#lib/stores/lists.ts';
+  import Button from '#lib/components/ui/Button.svelte';
+  import ListCard from '#lib/components/lists/ListCard.svelte';
+  import ListCreationModal from '#lib/components/lists/ListCreationModal.svelte';
+  import { LoadingOverlay, ErrorMessage, PageHeader, EmptyState } from '#lib/components/ui/index.ts';
+  import type { List, CreateListData, UpdateListData } from '#lib/types/list.ts';
 
   let showModal = false;
   let editingList: List | null = null;

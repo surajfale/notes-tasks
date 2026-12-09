@@ -5,7 +5,7 @@
  * default once the user has explicitly toggled it.
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 export type ViewLayout = 'grid' | 'list';
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/components/tactile/neumorphic.css';
+  import '#lib/components/tactile/neumorphic.css';
 
   export let variant: 'primary' | 'secondary' | 'danger' | 'ghost' = 'primary';
   export let type: 'button' | 'submit' | 'reset' = 'button';

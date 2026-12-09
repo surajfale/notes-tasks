@@ -1,6 +1,6 @@
 <script lang="ts">
   import NoteCard from './NoteCard.svelte';
-  import type { Note } from '$lib/types/note';
+  import type { Note } from '#lib/types/note.ts';
 
   export let notes: Note[];
   export let emptyMessage = 'No notes found';

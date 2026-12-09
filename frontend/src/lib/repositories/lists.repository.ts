@@ -1,15 +1,15 @@
 // Lists repository
 
-import { browser } from '$app/environment';
-import { apiClient } from '$lib/api/client';
-import { API_ENDPOINTS } from '$lib/api/endpoints';
-import { offlineStorage } from '$lib/storage/offline';
-import { syncService } from '$lib/storage/sync';
+import { browser } from '$app/env';
+import { apiClient } from '#lib/api/client.ts';
+import { API_ENDPOINTS } from '#lib/api/endpoints.ts';
+import { offlineStorage } from '#lib/storage/offline.ts';
+import { syncService } from '#lib/storage/sync.ts';
 import type {
   List,
   CreateListData,
   UpdateListData
-} from '$lib/types/list';
+} from '#lib/types/list.ts';
 
 /**
  * Lists repository for handling list-related API calls

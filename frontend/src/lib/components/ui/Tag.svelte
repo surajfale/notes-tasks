@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getTagColor } from '$lib/utils/tagColors';
+  import { getTagColor } from '#lib/utils/tagColors.ts';
 
   export let tag: string;
   export let size: 'sm' | 'md' | 'lg' = 'md';

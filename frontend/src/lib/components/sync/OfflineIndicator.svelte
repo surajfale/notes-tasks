@@ -7,7 +7,7 @@
   Requirements: 7.5
 -->
 <script lang="ts">
-  import { isOnline } from '$lib/storage/sync';
+  import { isOnline } from '#lib/storage/sync.ts';
   import { fade, slide } from 'svelte/transition';
 </script>
 

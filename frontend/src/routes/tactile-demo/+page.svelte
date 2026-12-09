@@ -1,12 +1,12 @@
 <script lang="ts">
-  import TaskQuickNoteList from '$lib/components/tactile/TaskQuickNoteList.svelte';
-  import NoteQuickList from '$lib/components/tactile/NoteQuickList.svelte';
-  import ListQuickList from '$lib/components/tactile/ListQuickList.svelte';
-  import { audioMuted, toggleAudioMute } from '$lib/utils/audioFeedback';
-  import type { TactileTask } from '$lib/types/tactileTask';
-  import type { TactileNote } from '$lib/types/tactileNote';
-  import type { TactileList } from '$lib/types/tactileList';
-  import '$lib/components/tactile/neumorphic.css';
+  import TaskQuickNoteList from '#lib/components/tactile/TaskQuickNoteList.svelte';
+  import NoteQuickList from '#lib/components/tactile/NoteQuickList.svelte';
+  import ListQuickList from '#lib/components/tactile/ListQuickList.svelte';
+  import { audioMuted, toggleAudioMute } from '#lib/utils/audioFeedback.ts';
+  import type { TactileTask } from '#lib/types/tactileTask.ts';
+  import type { TactileNote } from '#lib/types/tactileNote.ts';
+  import type { TactileList } from '#lib/types/tactileList.ts';
+  import '#lib/components/tactile/neumorphic.css';
 
   const seedTasks: TactileTask[] = [
     { id: 'task-1', title: 'Ship the tactile checkbox spring physics', note: '', completed: false },

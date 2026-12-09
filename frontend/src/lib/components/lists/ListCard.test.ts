@@ -1,15 +1,15 @@
 import { render, screen } from '@testing-library/svelte';
 import { describe, it, expect, vi } from 'vitest';
-import type { List } from '$lib/types/list';
+import type { List } from '#lib/types/list.ts';
 
 // Mock stores
-vi.mock('$lib/stores/lists', () => ({
+vi.mock('#lib/stores/lists.ts', () => ({
   listsStore: {
     delete: vi.fn()
   }
 }));
 
-vi.mock('$lib/stores/notes', () => ({
+vi.mock('#lib/stores/notes.ts', () => ({
   notesStore: {
     subscribe: vi.fn((callback) => {
       callback({ items: [], isLoading: false, error: null });
@@ -18,7 +18,7 @@ vi.mock('$lib/stores/notes', () => ({
   }
 }));
 
-vi.mock('$lib/stores/tasks', () => ({
+vi.mock('#lib/stores/tasks.ts', () => ({
   tasksStore: {
     subscribe: vi.fn((callback) => {
       callback({ items: [], isLoading: false, error: null });

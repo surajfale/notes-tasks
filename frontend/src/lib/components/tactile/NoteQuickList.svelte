@@ -12,8 +12,8 @@
   import { flip } from 'svelte/animate';
   import { quintOut } from 'svelte/easing';
   import NoteItem from './NoteItem.svelte';
-  import { createDragReorder } from '$lib/utils/dragReorder.svelte';
-  import type { TactileNote } from '$lib/types/tactileNote';
+  import { createDragReorder } from '#lib/utils/dragReorder.svelte.ts';
+  import type { TactileNote } from '#lib/types/tactileNote.ts';
 
   interface Props {
     initialNotes: TactileNote[];

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { listsStore } from '$lib/stores/lists';
-  import type { List } from '$lib/types/list';
-  import '$lib/components/tactile/neumorphic.css';
+  import { listsStore } from '#lib/stores/lists.ts';
+  import type { List } from '#lib/types/list.ts';
+  import '#lib/components/tactile/neumorphic.css';
 
   export let value: string | undefined = undefined;
   export let label: string = 'List';

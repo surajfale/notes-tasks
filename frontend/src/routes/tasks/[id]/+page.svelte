@@ -1,16 +1,16 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import { tasksStore } from '$lib/stores/tasks';
-  import { listsStore } from '$lib/stores/lists';
-  import Button from '$lib/components/ui/Button.svelte';
-  import Modal from '$lib/components/ui/Modal.svelte';
-  import TaskEditor from '$lib/components/tasks/TaskEditor.svelte';
-  import '$lib/components/tactile/neumorphic.css';
+  import { tasksStore } from '#lib/stores/tasks.ts';
+  import { listsStore } from '#lib/stores/lists.ts';
+  import Button from '#lib/components/ui/Button.svelte';
+  import Modal from '#lib/components/ui/Modal.svelte';
+  import TaskEditor from '#lib/components/tasks/TaskEditor.svelte';
+  import '#lib/components/tactile/neumorphic.css';
   import { onMount } from 'svelte';
   import type { PageData } from './$types';
-  import type { UpdateTaskData } from '$lib/types/task';
-  import { formatRelativeDate, formatAbsoluteDateTime } from '$lib/utils/date';
-  import { ApiError } from '$lib/types/error';
+  import type { UpdateTaskData } from '#lib/types/task.ts';
+  import { formatRelativeDate, formatAbsoluteDateTime } from '#lib/utils/date.ts';
+  import { ApiError } from '#lib/types/error.ts';
 
   export let data: PageData;
 

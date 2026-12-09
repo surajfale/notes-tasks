@@ -8,7 +8,7 @@
  * would.
  */
 
-import type { IsoWeekday, ReminderFrequency, TaskReminder } from '$lib/types/task';
+import type { IsoWeekday, ReminderFrequency, TaskReminder } from '#lib/types/task.ts';
 
 export const MAX_REMINDERS = 10;
 

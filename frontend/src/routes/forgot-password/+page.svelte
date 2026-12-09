@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { authRepository } from '$lib/repositories/auth.repository';
-  import { ErrorMessage, Button, Input } from '$lib/components/ui';
-  import '$lib/components/tactile/neumorphic.css';
+  import { authRepository } from '#lib/repositories/auth.repository.ts';
+  import { ErrorMessage, Button, Input } from '#lib/components/ui/index.ts';
+  import '#lib/components/tactile/neumorphic.css';
 
   let email = '';
   let isSubmitting = false;

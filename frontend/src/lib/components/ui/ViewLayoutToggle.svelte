@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { ViewLayout } from '$lib/utils/viewLayout';
-  import '$lib/components/tactile/neumorphic.css';
+  import type { ViewLayout } from '#lib/utils/viewLayout.ts';
+  import '#lib/components/tactile/neumorphic.css';
 
   // Displays the currently-effective layout (page default, or the
   // user's manual override) and reports a choice back via onChange —

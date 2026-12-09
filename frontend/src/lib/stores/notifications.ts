@@ -1,6 +1,6 @@
 import { writable } from 'svelte/store';
-import { notificationsRepository } from '$lib/repositories/notifications.repository';
-import type { NotificationPreferences, NotificationPreferencesResponse } from '$lib/types/notification';
+import { notificationsRepository } from '#lib/repositories/notifications.repository.ts';
+import type { NotificationPreferences, NotificationPreferencesResponse } from '#lib/types/notification.ts';
 
 export interface NotificationState {
   preferences: NotificationPreferences | null;

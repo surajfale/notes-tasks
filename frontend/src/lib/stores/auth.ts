@@ -6,11 +6,11 @@
  */
 
 import { writable, derived } from 'svelte/store';
-import { authRepository } from '$lib/repositories/auth.repository';
-import { tokenStorage } from '$lib/storage/token';
-import { claimOfflineData, clearOfflineData } from '$lib/storage/offlineOwner';
-import { ApiError } from '$lib/types/error';
-import type { User, LoginCredentials, RegisterData, RegistrationMode } from '$lib/types/user';
+import { authRepository } from '#lib/repositories/auth.repository.ts';
+import { tokenStorage } from '#lib/storage/token.ts';
+import { claimOfflineData, clearOfflineData } from '#lib/storage/offlineOwner.ts';
+import { ApiError } from '#lib/types/error.ts';
+import type { User, LoginCredentials, RegisterData, RegistrationMode } from '#lib/types/user.ts';
 
 /**
  * Fetch the current user, retrying once after a short delay for anything

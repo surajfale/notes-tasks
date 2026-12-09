@@ -2,12 +2,12 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { get } from 'svelte/store';
 
 // Mock browser environment
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
   browser: true
 }));
 
 // Mock offline storage
-vi.mock('$lib/storage/offline', () => ({
+vi.mock('#lib/storage/offline.ts', () => ({
   offlineStorage: {
     getAllPending: vi.fn().mockResolvedValue({
       notes: [],

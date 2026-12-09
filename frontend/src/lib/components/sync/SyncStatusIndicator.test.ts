@@ -30,7 +30,7 @@ const { mockPendingCount, mockIsSyncing, mockSyncErrors, mockIsOnline } = vi.hoi
 });
 
 // Mock the sync stores and service
-vi.mock('$lib/storage/sync', () => ({
+vi.mock('#lib/storage/sync.ts', () => ({
   syncService: {
     initialize: vi.fn(),
     sync: vi.fn(),

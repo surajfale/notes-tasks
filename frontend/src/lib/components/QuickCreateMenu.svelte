@@ -1,6 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import '$lib/components/tactile/neumorphic.css';
+  import '#lib/components/tactile/neumorphic.css';
 
   export let onNavigate: (() => void) | undefined = undefined;
   // 'sidebar': full-width button used in the desktop sidebar.

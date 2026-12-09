@@ -1,9 +1,9 @@
 import { render, screen, fireEvent } from '@testing-library/svelte';
 import { describe, it, expect, vi } from 'vitest';
-import type { TaskReminder } from '$lib/types/task';
+import type { TaskReminder } from '#lib/types/task.ts';
 
 const prefs = { emailNotificationsEnabled: true, browserNotificationsEnabled: false, timezone: 'UTC' };
-vi.mock('$lib/stores/notifications', () => ({
+vi.mock('#lib/stores/notifications.ts', () => ({
   notificationStore: {
     subscribe: (cb: (v: unknown) => void) => {
       cb({ preferences: prefs, isLoading: false, error: null });

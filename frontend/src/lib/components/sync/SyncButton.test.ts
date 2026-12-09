@@ -14,7 +14,7 @@ const isSyncing = writable(false);
 const pendingCount = writable(0);
 const syncErrors = writable<unknown[]>([]);
 
-vi.mock('$lib/storage/sync', () => ({
+vi.mock('#lib/storage/sync.ts', () => ({
   syncService: { sync: mocks.sync, clearErrors: mocks.clearErrors },
   isOnline: { subscribe: (fn: any) => isOnline.subscribe(fn) },
   isSyncing: { subscribe: (fn: any) => isSyncing.subscribe(fn) },

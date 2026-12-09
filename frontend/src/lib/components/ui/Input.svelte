@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { HTMLInputAttributes } from 'svelte/elements';
-  import '$lib/components/tactile/neumorphic.css';
+  import '#lib/components/tactile/neumorphic.css';
 
   export let type: 'text' | 'email' | 'password' | 'number' | 'date' | 'search' | 'url' = 'text';
   export let value = '';

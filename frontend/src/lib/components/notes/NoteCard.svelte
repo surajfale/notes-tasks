@@ -1,17 +1,17 @@
 <script lang="ts">
-  import Button from '$lib/components/ui/Button.svelte';
-  import PendingBadge from '$lib/components/sync/PendingBadge.svelte';
-  import MarkdownRenderer from '$lib/components/ui/MarkdownRenderer.svelte';
-  import Tag from '$lib/components/ui/Tag.svelte';
-  import ShareModal from '$lib/components/ui/ShareModal.svelte';
-  import NoteQuickViewModal from '$lib/components/notes/NoteQuickViewModal.svelte';
-  import { notesStore } from '$lib/stores/notes';
-  import { listsStore } from '$lib/stores/lists';
-  import { isNotePending } from '$lib/stores/syncStatus';
-  import { formatRelativeDate } from '$lib/utils/date';
-  import { getTagColor } from '$lib/utils/tagColors';
-  import type { Note } from '$lib/types/note';
-  import '$lib/components/tactile/neumorphic.css';
+  import Button from '#lib/components/ui/Button.svelte';
+  import PendingBadge from '#lib/components/sync/PendingBadge.svelte';
+  import MarkdownRenderer from '#lib/components/ui/MarkdownRenderer.svelte';
+  import Tag from '#lib/components/ui/Tag.svelte';
+  import ShareModal from '#lib/components/ui/ShareModal.svelte';
+  import NoteQuickViewModal from '#lib/components/notes/NoteQuickViewModal.svelte';
+  import { notesStore } from '#lib/stores/notes.ts';
+  import { listsStore } from '#lib/stores/lists.ts';
+  import { isNotePending } from '#lib/stores/syncStatus.ts';
+  import { formatRelativeDate } from '#lib/utils/date.ts';
+  import { getTagColor } from '#lib/utils/tagColors.ts';
+  import type { Note } from '#lib/types/note.ts';
+  import '#lib/components/tactile/neumorphic.css';
 
   export let note: Note;
   

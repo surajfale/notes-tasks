@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { currentUser } from '$lib/stores/auth';
-	import { PageHeader } from '$lib/components/ui';
-	import '$lib/components/tactile/neumorphic.css';
+	import { currentUser } from '#lib/stores/auth.ts';
+	import { PageHeader } from '#lib/components/ui/index.ts';
+	import '#lib/components/tactile/neumorphic.css';
 
 	$: user = $currentUser;
 

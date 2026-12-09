@@ -1,9 +1,9 @@
 // HTTP client with JWT authentication
 
 import { goto } from '$app/navigation';
-import { browser } from '$app/environment';
-import { tokenStorage } from '$lib/storage/token';
-import { ApiError, type ErrorResponse } from '$lib/types/error';
+import { browser } from '$app/env';
+import { tokenStorage } from '#lib/storage/token.ts';
+import { ApiError, type ErrorResponse } from '#lib/types/error.ts';
 
 /**
  * Request options extending standard fetch RequestInit

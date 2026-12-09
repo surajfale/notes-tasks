@@ -1,10 +1,10 @@
 // Notes store for state management
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { writable } from 'svelte/store';
-import { notesRepository } from '$lib/repositories/notes.repository';
-import { offlineStorage } from '$lib/storage/offline';
-import type { Note, CreateNoteData, UpdateNoteData, NoteFilters } from '$lib/types/note';
+import { notesRepository } from '#lib/repositories/notes.repository.ts';
+import { offlineStorage } from '#lib/storage/offline.ts';
+import type { Note, CreateNoteData, UpdateNoteData, NoteFilters } from '#lib/types/note.ts';
 
 interface NotesState {
   items: Note[];
@@ -72,7 +72,7 @@ function createNotesStore() {
         const newNote = await notesRepository.create(data);
         update((state) => ({
           ...state,
-          items: [newNote, ...(Array.isArray(state.items) ? state.items : [])],
+          items: [newNote, ...Array.isArray(state.items) ? state.items : []],
           error: null
         }));
         return newNote;
@@ -96,7 +96,7 @@ function createNotesStore() {
         const updatedNote = await notesRepository.update(id, data);
         update((state) => ({
           ...state,
-          items: (Array.isArray(state.items) ? state.items : []).map((note) => (note._id === id ? updatedNote : note)),
+          items: (Array.isArray(state.items) ? state.items : []).map((note) => note._id === id ? updatedNote : note),
           error: null
         }));
         return updatedNote;
@@ -140,7 +140,7 @@ function createNotesStore() {
         const updatedNote = await notesRepository.toggleArchive(id, isArchived);
         update((state) => ({
           ...state,
-          items: (Array.isArray(state.items) ? state.items : []).map((note) => (note._id === id ? updatedNote : note)),
+          items: (Array.isArray(state.items) ? state.items : []).map((note) => note._id === id ? updatedNote : note),
           error: null
         }));
         return updatedNote;

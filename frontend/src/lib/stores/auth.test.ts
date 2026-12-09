@@ -1,10 +1,10 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { get } from 'svelte/store';
-import type { ApiError as ApiErrorType } from '$lib/types/error';
+import type { ApiError as ApiErrorType } from '#lib/types/error.ts';
 
 const getCurrentUser = vi.fn();
 const login = vi.fn();
-vi.mock('$lib/repositories/auth.repository', () => ({
+vi.mock('#lib/repositories/auth.repository.ts', () => ({
   authRepository: {
     getCurrentUser: (...args: unknown[]) => getCurrentUser(...args),
     login: (...args: unknown[]) => login(...args),
@@ -14,7 +14,7 @@ vi.mock('$lib/repositories/auth.repository', () => ({
 
 const claimOfflineData = vi.fn();
 const clearOfflineData = vi.fn();
-vi.mock('$lib/storage/offlineOwner', () => ({
+vi.mock('#lib/storage/offlineOwner.ts', () => ({
   claimOfflineData: (...args: unknown[]) => claimOfflineData(...args),
   clearOfflineData: (...args: unknown[]) => clearOfflineData(...args)
 }));
@@ -22,7 +22,7 @@ vi.mock('$lib/storage/offlineOwner', () => ({
 const getToken = vi.fn();
 const setToken = vi.fn();
 const clearToken = vi.fn();
-vi.mock('$lib/storage/token', () => ({
+vi.mock('#lib/storage/token.ts', () => ({
   tokenStorage: {
     getToken: (...args: unknown[]) => getToken(...args),
     setToken: (...args: unknown[]) => setToken(...args),
@@ -43,7 +43,7 @@ const FAKE_USER = { _id: '1', username: 'ada', email: 'ada@example.com', display
  * same module instance.
  */
 async function freshApiError(): Promise<typeof ApiErrorType> {
-  const mod = await import('$lib/types/error');
+  const mod = await import('#lib/types/error.ts');
   return mod.ApiError;
 }
 

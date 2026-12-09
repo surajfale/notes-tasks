@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/svelte';
 import { describe, it, expect, vi } from 'vitest';
-import type { Task } from '$lib/types/task';
+import type { Task } from '#lib/types/task.ts';
 
 // Mock SvelteKit navigation
 vi.mock('$app/navigation', () => ({
@@ -8,14 +8,14 @@ vi.mock('$app/navigation', () => ({
 }));
 
 // Mock stores
-vi.mock('$lib/stores/tasks', () => ({
+vi.mock('#lib/stores/tasks.ts', () => ({
   tasksStore: {
     toggleComplete: vi.fn(),
     delete: vi.fn()
   }
 }));
 
-vi.mock('$lib/stores/lists', () => ({
+vi.mock('#lib/stores/lists.ts', () => ({
   listsStore: {
     subscribe: vi.fn((callback) => {
       callback({ items: [], isLoading: false, error: null });
@@ -24,7 +24,7 @@ vi.mock('$lib/stores/lists', () => ({
   }
 }));
 
-vi.mock('$lib/stores/syncStatus', () => ({
+vi.mock('#lib/stores/syncStatus.ts', () => ({
   isTaskPending: vi.fn(() => ({ subscribe: (cb: any) => { cb(false); return () => {}; } }))
 }));
 

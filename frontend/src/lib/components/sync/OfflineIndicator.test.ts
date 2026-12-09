@@ -25,7 +25,7 @@ const { mockIsOnline } = vi.hoisted(() => {
 });
 
 // Mock the sync store
-vi.mock('$lib/storage/sync', () => ({
+vi.mock('#lib/storage/sync.ts', () => ({
   isOnline: mockIsOnline
 }));
 

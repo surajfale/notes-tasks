@@ -1,20 +1,20 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import { notesStore } from '$lib/stores/notes';
-  import { listsStore } from '$lib/stores/lists';
-  import Button from '$lib/components/ui/Button.svelte';
-  import Input from '$lib/components/ui/Input.svelte';
-  import Modal from '$lib/components/ui/Modal.svelte';
-  import MarkdownEditor from '$lib/components/ui/MarkdownEditor.svelte';
-  import ListSelector from '$lib/components/lists/ListSelector.svelte';
-  import ShareModal from '$lib/components/ui/ShareModal.svelte';
-  import '$lib/components/tactile/neumorphic.css';
+  import { notesStore } from '#lib/stores/notes.ts';
+  import { listsStore } from '#lib/stores/lists.ts';
+  import Button from '#lib/components/ui/Button.svelte';
+  import Input from '#lib/components/ui/Input.svelte';
+  import Modal from '#lib/components/ui/Modal.svelte';
+  import MarkdownEditor from '#lib/components/ui/MarkdownEditor.svelte';
+  import ListSelector from '#lib/components/lists/ListSelector.svelte';
+  import ShareModal from '#lib/components/ui/ShareModal.svelte';
+  import '#lib/components/tactile/neumorphic.css';
 
   import { onMount } from 'svelte';
   import type { PageData } from './$types';
-  import { validateNoteForm } from '$lib/utils/validation';
-  import { formatRelativeDate, formatAbsoluteDateTime } from '$lib/utils/date';
-  import { aiRepository } from '$lib/repositories/ai.repository';
+  import { validateNoteForm } from '#lib/utils/validation.ts';
+  import { formatRelativeDate, formatAbsoluteDateTime } from '#lib/utils/date.ts';
+  import { aiRepository } from '#lib/repositories/ai.repository.ts';
 
   export let data: PageData;
 

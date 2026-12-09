@@ -50,7 +50,7 @@ flowchart LR
 
 ## frontend
 
-144 files scanned, 396 internal import edges found (109 within the same layer, omitted from the diagram below for readability).
+147 files scanned, 407 internal import edges found (110 within the same layer, omitted from the diagram below for readability).
 
 ```mermaid
 flowchart LR
@@ -58,12 +58,12 @@ flowchart LR
     entry["entry"] -->|1| stores["stores"]
     api["api"] -->|1| storage["storage"]
     api["api"] -->|1| types["types"]
-    components["components"] -->|26| stores["stores"]
+    components["components"] -->|27| stores["stores"]
     components["components"] -->|23| types["types"]
-    components["components"] -->|25| utils["utils"]
+    components["components"] -->|26| utils["utils"]
     components["components"] -->|2| repositories["repositories"]
     components["components"] -->|1| services["services"]
-    components["components"] -->|2| storage["storage"]
+    components["components"] -->|3| storage["storage"]
     repositories["repositories"] -->|14| api["api"]
     repositories["repositories"] -->|9| types["types"]
     repositories["repositories"] -->|8| storage["storage"]
@@ -76,12 +76,12 @@ flowchart LR
     stores["stores"] -->|7| storage["storage"]
     stores["stores"] -->|9| types["types"]
     utils["utils"] -->|1| types["types"]
-    routes["routes"] -->|35| stores["stores"]
+    routes["routes"] -->|41| stores["stores"]
     routes["routes"] -->|1| entry["entry"]
     routes["routes"] -->|63| components["components"]
     routes["routes"] -->|7| repositories["repositories"]
     routes["routes"] -->|14| types["types"]
-    routes["routes"] -->|12| utils["utils"]
+    routes["routes"] -->|13| utils["utils"]
     routes["routes"] -->|1| storage["storage"]
 ```
 
@@ -94,8 +94,8 @@ flowchart LR
 - `frontend/src/lib/types/note.ts` — imported by 12 modules
 - `frontend/src/lib/storage/offline.ts` — imported by 12 modules
 - `frontend/src/lib/components/ui/Input.svelte` — imported by 11 modules
-- `frontend/src/lib/stores/auth.ts` — imported by 10 modules
+- `frontend/src/lib/storage/sync.ts` — imported by 10 modules
 
 ## How this was built
 
-The generator resolves relative (`./`, `../`) and `$lib/...` specifiers to real files via `require()`/`import ... from`/`export ... from`/dynamic `import()` regex extraction — no bundler, no execution. It intentionally ignores bare-specifier imports (npm packages, `svelte/store`, `$app/*`, etc.) since those are external to this repo's own module graph. Edges between `frontend` and `backend` are never inferred here because the two are separate npm projects that only talk over HTTP — see `frontend/src/lib/api/client.ts` and `backend/src/routes/` for that boundary.
+The generator resolves relative (`./`, `../`) and `#lib/...` specifiers to real files via `require()`/`import ... from`/`export ... from`/dynamic `import()` regex extraction — no bundler, no execution. It intentionally ignores bare-specifier imports (npm packages, `svelte/store`, `$app/*`, etc.) since those are external to this repo's own module graph. Edges between `frontend` and `backend` are never inferred here because the two are separate npm projects that only talk over HTTP — see `frontend/src/lib/api/client.ts` and `backend/src/routes/` for that boundary.

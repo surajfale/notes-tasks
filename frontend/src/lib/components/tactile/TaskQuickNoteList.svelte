@@ -12,8 +12,8 @@
   import { flip } from 'svelte/animate';
   import { quintOut } from 'svelte/easing';
   import TaskItem from './TaskItem.svelte';
-  import { createDragReorder } from '$lib/utils/dragReorder.svelte';
-  import type { TactileTask } from '$lib/types/tactileTask';
+  import { createDragReorder } from '#lib/utils/dragReorder.svelte.ts';
+  import type { TactileTask } from '#lib/types/tactileTask.ts';
 
   interface Props {
     initialTasks: TactileTask[];

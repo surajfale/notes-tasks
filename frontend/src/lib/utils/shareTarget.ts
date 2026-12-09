@@ -37,7 +37,7 @@ function toHttpUrl(candidate: string | null | undefined): string | null {
  * Extracts a link from share-target query params. Returns null when nothing
  * shareable was passed (a normal visit to /links/new), so the form starts empty.
  */
-export function parseSharedLink(params: URLSearchParams): SharedLink | null {
+export function parseSharedLink(params: Pick<URLSearchParams, 'get'>): SharedLink | null {
   const rawTitle = params.get('title')?.trim() ?? '';
   const rawText = params.get('text')?.trim() ?? '';
 

@@ -1,7 +1,7 @@
 // Authentication repository
 
-import { apiClient } from '$lib/api/client';
-import { API_ENDPOINTS } from '$lib/api/endpoints';
+import { apiClient } from '#lib/api/client.ts';
+import { API_ENDPOINTS } from '#lib/api/endpoints.ts';
 import type {
   AuthResponse,
   LoginCredentials,
@@ -11,8 +11,8 @@ import type {
   ChangePasswordData,
   ForgotPasswordData,
   ResetPasswordData
-} from '$lib/types/user';
-import type { ThemePalette } from '$lib/types/theme';
+} from '#lib/types/user.ts';
+import type { ThemePalette } from '#lib/types/theme.ts';
 
 /**
  * Authentication repository for handling auth-related API calls

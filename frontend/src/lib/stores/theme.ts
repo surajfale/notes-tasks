@@ -1,5 +1,5 @@
 import { writable } from 'svelte/store';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 export type ThemeMode = 'light' | 'dark';
 
@@ -11,7 +11,7 @@ export type ThemeMode = 'light' | 'dark';
  * The accent is picked per theme for text contrast rather than taken from a
  * gradient stop (e.g. ember's orange stop is too light for primary text).
  */
-import type { ThemePalette } from '$lib/types/theme';
+import type { ThemePalette } from '#lib/types/theme.ts';
 
 export type { ThemePalette };
 
@@ -93,7 +93,7 @@ function setStoredPalette(palette: ThemePalette): void {
 
 // Helper function to convert hex to RGB
 function hexToRgb(hex: string): { r: number; g: number; b: number } | null {
-  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  const result = (/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i).exec(hex);
   return result
     ? {
         r: parseInt(result[1], 16),

@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { authStore } from '$lib/stores/auth';
+  import { authStore } from '#lib/stores/auth.ts';
   import { goto } from '$app/navigation';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { onMount } from 'svelte';
-  import { safeRedirectPath } from '$lib/utils/deepLink';
-  import type { RegistrationMode } from '$lib/types/user';
-  import { validateLoginForm } from '$lib/utils/validation';
-  import { ErrorMessage, Button, Input, PersonalUseNotice } from '$lib/components/ui';
-  import '$lib/components/tactile/neumorphic.css';
+  import { safeRedirectPath } from '#lib/utils/deepLink.ts';
+  import type { RegistrationMode } from '#lib/types/user.ts';
+  import { validateLoginForm } from '#lib/utils/validation.ts';
+  import { ErrorMessage, Button, Input, PersonalUseNotice } from '#lib/components/ui/index.ts';
+  import '#lib/components/tactile/neumorphic.css';
 
   // Form state
   let username = '';
@@ -19,7 +19,7 @@
   let authError: string | null = null;
   let authLoading = false;
 
-  const unsubscribe = authStore.subscribe(state => {
+  const unsubscribe = authStore.subscribe((state) => {
     authError = state.error;
     authLoading = state.isLoading;
   });
@@ -28,7 +28,7 @@
   let registrationMode: RegistrationMode | null = null;
 
   onMount(() => {
-    authStore.getRegistrationMode().then((mode) => (registrationMode = mode));
+    authStore.getRegistrationMode().then((mode) => registrationMode = mode);
     return () => {
       unsubscribe();
     };
@@ -66,7 +66,11 @@
       if (success) {
         // Back to where the user was headed (e.g. a task opened from a
         // reminder email), else home. Same-site paths only.
-        goto(safeRedirectPath($page.url.searchParams.get('redirect')) ?? '/');
+        // goto() rejects for paths that aren't app routes (SvelteKit 3), and
+        // `redirect` comes from the URL, so fall back to home rather than
+        // leaving a logged-in user stuck on the login page.
+        const target = safeRedirectPath(page.url.searchParams.get('redirect')) ?? '/';
+        goto(target).catch(() => goto('/'));
       }
     } finally {
       isSubmitting = false;

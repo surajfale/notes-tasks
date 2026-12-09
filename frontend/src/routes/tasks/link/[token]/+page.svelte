@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
-  import { page } from '$app/stores';
-  import { authStore, currentUser } from '$lib/stores/auth';
-  import { listsStore } from '$lib/stores/lists';
-  import { readTaskLink } from '$lib/utils/deepLink';
-  import '$lib/components/tactile/neumorphic.css';
+  import { page } from '$app/state';
+  import { authStore, currentUser } from '#lib/stores/auth.ts';
+  import { listsStore } from '#lib/stores/lists.ts';
+  import { readTaskLink } from '#lib/utils/deepLink.ts';
+  import '#lib/components/tactile/neumorphic.css';
 
   // Landing page for the "View Task" button in reminder emails
   // (/tasks/link/<token>). Forwards to the task, via login if needed.
@@ -16,7 +16,7 @@
   let outcome: Outcome = 'forwarding';
 
   onMount(() => {
-    const target = readTaskLink($page.params.token ?? '');
+    const target = readTaskLink(page.params.token ?? '');
     if (!target) {
       outcome = 'invalid';
       return;
@@ -35,7 +35,7 @@
   });
 
   function switchAccount() {
-    const target = readTaskLink($page.params.token ?? '');
+    const target = readTaskLink(page.params.token ?? '');
     authStore.logout();
     listsStore.reset();
     goto(target ? `/login?redirect=${encodeURIComponent(`/tasks/${target.taskId}`)}` : '/login', { replaceState: true });

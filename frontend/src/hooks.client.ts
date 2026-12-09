@@ -13,8 +13,8 @@
  * Requirements: 8.2, 8.4, 7.2, 7.3, 7.4
  */
 
-import { syncService } from '$lib/storage/sync';
-import { authStore } from '$lib/stores/auth';
+import { syncService } from '#lib/storage/sync.ts';
+import { authStore } from '#lib/stores/auth.ts';
 
 // Initialize auth store to restore user session from token
 authStore.initialize();

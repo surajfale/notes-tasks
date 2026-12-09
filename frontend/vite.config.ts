@@ -1,8 +1,25 @@
+import adapter from '@sveltejs/adapter-static';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-	plugins: [sveltekit()],
+	plugins: [
+		sveltekit({
+			preprocess: vitePreprocess(),
+			adapter: adapter({
+				pages: 'build',
+				assets: 'build',
+				fallback: 'index.html',
+				// Enable precompression for better performance
+				precompress: true,
+				strict: true
+			}),
+
+			// Enable preloading for better navigation performance
+			prerender: { handleHttpError: 'warn' }
+		})
+	],
 	test: {
 		globals: true,
 		environment: 'happy-dom',
@@ -14,39 +31,21 @@ export default defineConfig({
 		port: 5173
 	},
 	build: {
-		// Enable code splitting and chunk optimization
-		rollupOptions: {
+		// Vite 8 bundles with Rolldown (build.rollupOptions is now build.rolldownOptions)
+		rolldownOptions: {
 			output: {
-				// Manual chunk splitting for better caching
-				manualChunks: (id) => {
-					// Vendor chunks for better caching
-					if (id.includes('node_modules')) {
-						// Split idb into its own chunk
-						if (id.includes('idb')) {
-							return 'idb';
-						}
-						// Other vendor dependencies
-						return 'vendor';
-					}
-					// Split stores into their own chunk
-					if (id.includes('/lib/stores/')) {
-						return 'stores';
-					}
-					// Split repositories into their own chunk
-					if (id.includes('/lib/repositories/')) {
-						return 'repositories';
-					}
-				},
-				// Optimize chunk file names
+				// No custom chunk groups. With Rolldown they made SvelteKit's error
+				// page fail to load (most likely a chunk import cycle with the Svelte
+				// runtime), and every failed page load then reloaded the page forever.
+				// Rolldown and SvelteKit's own chunking are used as-is.
+				// Optimize chunk file names (SvelteKit overrides assetFileNames itself)
 				chunkFileNames: 'chunks/[name]-[hash].js',
-				entryFileNames: 'entries/[name]-[hash].js',
-				assetFileNames: 'assets/[name]-[hash][extname]'
+				entryFileNames: 'entries/[name]-[hash].js'
 			}
 		},
 		// Optimize chunk size warnings
 		chunkSizeWarningLimit: 600,
-		// Enable minification with esbuild (faster than terser)
-		minify: 'esbuild',
+		// Minification uses Vite 8's default (Oxc); esbuild is no longer bundled.
 		// Enable source maps for production debugging (optional)
 		sourcemap: false,
 		// Target modern browsers for smaller bundle

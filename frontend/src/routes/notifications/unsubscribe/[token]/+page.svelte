@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { page } from '$app/stores';
-  import { currentUser } from '$lib/stores/auth';
-  import { notificationStore } from '$lib/stores/notifications';
-  import { ApiError } from '$lib/types/error';
-  import '$lib/components/tactile/neumorphic.css';
+  import { page } from '#lib/stores/page.ts';
+  import { currentUser } from '#lib/stores/auth.ts';
+  import { notificationStore } from '#lib/stores/notifications.ts';
+  import { ApiError } from '#lib/types/error.ts';
+  import '#lib/components/tactile/neumorphic.css';
 
   // Landing page for the "unsubscribe" link in reminder email footers
   // (/notifications/unsubscribe/<token>). Public: works signed out.
@@ -29,9 +29,7 @@
   $: settingsHref = $currentUser ? '/settings#notifications' : '/login?redirect=%2Fsettings';
 </script>
 
-<svelte:head>
-  <title>Reminder emails · Notes & Tasks</title>
-</svelte:head>
+<svelte:head><title>Reminder emails · Notes & Tasks</title></svelte:head>
 
 <div class="min-h-dvh flex items-center justify-center bg-stone-50 dark:bg-stone-950 px-4">
   <div class="neu-raised w-full max-w-sm p-6 text-center">

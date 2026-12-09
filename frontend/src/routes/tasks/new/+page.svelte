@@ -1,13 +1,13 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import { tasksStore } from '$lib/stores/tasks';
-  import { listsStore } from '$lib/stores/lists';
-  import TaskEditor from '$lib/components/tasks/TaskEditor.svelte';
-  import { PageHeader } from '$lib/components/ui';
-  import '$lib/components/tactile/neumorphic.css';
+  import { tasksStore } from '#lib/stores/tasks.ts';
+  import { listsStore } from '#lib/stores/lists.ts';
+  import TaskEditor from '#lib/components/tasks/TaskEditor.svelte';
+  import { PageHeader } from '#lib/components/ui/index.ts';
+  import '#lib/components/tactile/neumorphic.css';
   import { onMount } from 'svelte';
-  import type { CreateTaskData, UpdateTaskData } from '$lib/types/task';
-  import { ApiError } from '$lib/types/error';
+  import type { CreateTaskData, UpdateTaskData } from '#lib/types/task.ts';
+  import { ApiError } from '#lib/types/error.ts';
 
   let isSubmitting = false;
   let apiError = '';

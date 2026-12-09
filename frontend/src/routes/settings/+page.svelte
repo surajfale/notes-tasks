@@ -1,19 +1,19 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
-  import { authStore, currentUser } from '$lib/stores/auth';
-  import { themeStore, type ThemeState } from '$lib/stores/theme';
-  import { authRepository } from '$lib/repositories/auth.repository';
-  import { tokenStorage } from '$lib/storage/token';
-  import Button from '$lib/components/ui/Button.svelte';
-  import Input from '$lib/components/ui/Input.svelte';
-  import Card from '$lib/components/ui/Card.svelte';
-  import Modal from '$lib/components/ui/Modal.svelte';
-  import { ErrorMessage, LoadingSpinner, PageHeader } from '$lib/components/ui';
-  import { validatePasswordChangeForm } from '$lib/utils/validation';
-  import NotificationSettings from '$lib/components/settings/NotificationSettings.svelte';
-  import ThemePicker from '$lib/components/settings/ThemePicker.svelte';
-  import '$lib/components/tactile/neumorphic.css';
+  import { authStore, currentUser } from '#lib/stores/auth.ts';
+  import { themeStore, type ThemeState } from '#lib/stores/theme.ts';
+  import { authRepository } from '#lib/repositories/auth.repository.ts';
+  import { tokenStorage } from '#lib/storage/token.ts';
+  import Button from '#lib/components/ui/Button.svelte';
+  import Input from '#lib/components/ui/Input.svelte';
+  import Card from '#lib/components/ui/Card.svelte';
+  import Modal from '#lib/components/ui/Modal.svelte';
+  import { ErrorMessage, LoadingSpinner, PageHeader } from '#lib/components/ui/index.ts';
+  import { validatePasswordChangeForm } from '#lib/utils/validation.ts';
+  import NotificationSettings from '#lib/components/settings/NotificationSettings.svelte';
+  import ThemePicker from '#lib/components/settings/ThemePicker.svelte';
+  import '#lib/components/tactile/neumorphic.css';
 
   // Track auth loading state
   let isAuthLoading = true;

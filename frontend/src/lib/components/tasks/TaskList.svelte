@@ -1,6 +1,6 @@
 <script lang="ts">
   import TaskCard from './TaskCard.svelte';
-  import type { Task } from '$lib/types/task';
+  import type { Task } from '#lib/types/task.ts';
 
   export let tasks: Task[];
   export let emptyMessage = 'No tasks found';

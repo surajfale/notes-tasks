@@ -15,21 +15,21 @@
     "create:base-icon": "node create-base-icon.js"
   },
   "devDependencies": {
-    "@sveltejs/adapter-static": "^3.0.11",
-    "@sveltejs/kit": "^2.70.4",
-    "@sveltejs/vite-plugin-svelte": "^5.1.1",
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.5.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@testing-library/svelte": "^5.4.2",
     "@vitest/ui": "^5.1.0",
     "autoprefixer": "^10.5.4",
     "happy-dom": "^21.0.4",
     "postcss": "^8.5.26",
     "sharp": "^0.35.3",
-    "svelte": "^5.56.10",
+    "svelte": "^5.57.3",
     "svelte-check": "^4.7.6",
     "tailwindcss": "^3.4.19",
     "tslib": "^2.8.1",
-    "typescript": "^5.9.3",
-    "vite": "^6.4.3",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
     "vitest": "^5.1.0"
   },
   "dependencies": {
@@ -37,9 +37,8 @@
     "idb": "^8.0.3"
   },
   "type": "module",
-  "pnpm": {
-    "overrides": {
-      "cookie": "^0.7.2"
-    }
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
   }
 }

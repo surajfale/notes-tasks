@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { authStore } from '$lib/stores/auth';
+  import { authStore } from '#lib/stores/auth.ts';
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
-  import type { RegisterData, RegistrationMode } from '$lib/types/user';
-  import { validateRegisterForm } from '$lib/utils/validation';
-  import { ErrorMessage, Button, Input, PersonalUseNotice } from '$lib/components/ui';
-  import '$lib/components/tactile/neumorphic.css';
+  import type { RegisterData, RegistrationMode } from '#lib/types/user.ts';
+  import { validateRegisterForm } from '#lib/utils/validation.ts';
+  import { ErrorMessage, Button, Input, PersonalUseNotice } from '#lib/components/ui/index.ts';
+  import '#lib/components/tactile/neumorphic.css';
 
   // Form state
   let username = '';

@@ -12,7 +12,7 @@
   import { spring } from 'svelte/motion';
   import { draw } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
-  import { playCompletionClick, triggerHaptic } from '$lib/utils/audioFeedback';
+  import { playCompletionClick, triggerHaptic } from '#lib/utils/audioFeedback.ts';
   import './neumorphic.css';
 
   interface Props {

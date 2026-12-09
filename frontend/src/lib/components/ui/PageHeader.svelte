@@ -1,5 +1,5 @@
 <script lang="ts">
-  import SyncButton from '$lib/components/sync/SyncButton.svelte';
+  import SyncButton from '#lib/components/sync/SyncButton.svelte';
 
   export let title: string;
   export let description = '';

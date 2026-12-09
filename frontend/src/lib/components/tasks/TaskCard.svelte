@@ -1,16 +1,16 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import PendingBadge from '$lib/components/sync/PendingBadge.svelte';
-  import MarkdownRenderer from '$lib/components/ui/MarkdownRenderer.svelte';
-  import TactileCheckbox from '$lib/components/tactile/TactileCheckbox.svelte';
-  import { tasksStore } from '$lib/stores/tasks';
-  import { listsStore } from '$lib/stores/lists';
-  import { isTaskPending } from '$lib/stores/syncStatus';
-  import { formatDueDate, isPastDate } from '$lib/utils/date';
-  import { getTagColor } from '$lib/utils/tagColors';
-  import type { Task } from '$lib/types/task';
-  import { describeRepeat, formatReminderTime, nextReminderAt } from '$lib/utils/reminders';
-  import '$lib/components/tactile/neumorphic.css';
+  import PendingBadge from '#lib/components/sync/PendingBadge.svelte';
+  import MarkdownRenderer from '#lib/components/ui/MarkdownRenderer.svelte';
+  import TactileCheckbox from '#lib/components/tactile/TactileCheckbox.svelte';
+  import { tasksStore } from '#lib/stores/tasks.ts';
+  import { listsStore } from '#lib/stores/lists.ts';
+  import { isTaskPending } from '#lib/stores/syncStatus.ts';
+  import { formatDueDate, isPastDate } from '#lib/utils/date.ts';
+  import { getTagColor } from '#lib/utils/tagColors.ts';
+  import type { Task } from '#lib/types/task.ts';
+  import { describeRepeat, formatReminderTime, nextReminderAt } from '#lib/utils/reminders.ts';
+  import '#lib/components/tactile/neumorphic.css';
 
   export let task: Task;
 
