@@ -50,7 +50,7 @@ flowchart LR
 
 ## frontend
 
-147 files scanned, 407 internal import edges found (110 within the same layer, omitted from the diagram below for readability).
+146 files scanned, 400 internal import edges found (110 within the same layer, omitted from the diagram below for readability).
 
 ```mermaid
 flowchart LR
@@ -58,7 +58,7 @@ flowchart LR
     entry["entry"] -->|1| stores["stores"]
     api["api"] -->|1| storage["storage"]
     api["api"] -->|1| types["types"]
-    components["components"] -->|27| stores["stores"]
+    components["components"] -->|26| stores["stores"]
     components["components"] -->|23| types["types"]
     components["components"] -->|26| utils["utils"]
     components["components"] -->|2| repositories["repositories"]
@@ -76,7 +76,7 @@ flowchart LR
     stores["stores"] -->|7| storage["storage"]
     stores["stores"] -->|9| types["types"]
     utils["utils"] -->|1| types["types"]
-    routes["routes"] -->|41| stores["stores"]
+    routes["routes"] -->|35| stores["stores"]
     routes["routes"] -->|1| entry["entry"]
     routes["routes"] -->|63| components["components"]
     routes["routes"] -->|7| repositories["repositories"]

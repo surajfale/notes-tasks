@@ -1,8 +1,19 @@
 <script lang="ts">
   import '#lib/components/tactile/neumorphic.css';
 
-  export let title: string;
-  export let description = '';
+  interface Props {
+    title: string;
+    description?: string;
+    icon?: import('svelte').Snippet;
+    children?: import('svelte').Snippet;
+  }
+
+  let {
+    title,
+    description = '',
+    icon,
+    children
+  }: Props = $props();
 </script>
 
 <div
@@ -11,7 +22,7 @@
   <div
     class="neu-raised-sm flex items-center justify-center w-14 h-14 text-primary-500 dark:text-primary-400 mb-4"
   >
-    <slot name="icon" />
+    {@render icon?.()}
   </div>
   <h3 class="text-base font-semibold text-stone-900 dark:text-stone-100">
     {title}
@@ -21,9 +32,9 @@
       {description}
     </p>
   {/if}
-  {#if $$slots.default}
+  {#if children}
     <div class="mt-6">
-      <slot />
+      {@render children?.()}
     </div>
   {/if}
 </div>

@@ -1,7 +1,9 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
+
   import '../app.css';
   import { onMount } from 'svelte';
-  import { page } from '#lib/stores/page.ts';
+  import { page } from '$app/state';
   import { goto, beforeNavigate } from '$app/navigation';
   import { authStore, isAuthenticated, currentUser } from '#lib/stores/auth.ts';
   import { themeStore } from '#lib/stores/theme.ts';
@@ -16,42 +18,46 @@
   import MobileBottomNav from '#lib/components/MobileBottomNav.svelte';
   import ShortcutHint from '#lib/components/ShortcutHint.svelte';
   import CommandPalette from '#lib/components/CommandPalette.svelte';
+  interface Props {
+    children?: import('svelte').Snippet;
+  }
+
+  let { children }: Props = $props();
 
   // Reactive state
-  let sidebarOpen = false;
-  let isMobile = false;
-  let listsLoaded = false;
+  let sidebarOpen = $state(false);
+  let isMobile = $state(false);
+  let listsLoaded = $state(false);
   
   // Subscribe to stores
-  $: user = $currentUser;
-  $: authenticated = $isAuthenticated;
-  $: theme = $themeStore;
-  $: lists = Array.isArray($listsStore.items) ? $listsStore.items : [];
-  let commandPaletteOpen = false;
+  let user = $derived($currentUser);
+  let authenticated = $derived($isAuthenticated);
+  let theme = $derived($themeStore);
+  let lists = $derived(Array.isArray($listsStore.items) ? $listsStore.items : []);
+  let commandPaletteOpen = $state(false);
 
   // Adopt the signed-in account's color theme (or push a choice made
   // offline) whenever the current user changes.
-  $: syncThemeFromUser(user);
+  $effect.pre(() => {
+    const u = user;
+    untrack(() => syncThemeFromUser(u));
+  });
   
-  // Check if current route is active
-  // Reactive (`$:`) rather than a plain function: templates only re-render
-  // when a variable they reference changes, and a plain function's reads of
-  // $page are invisible to them — so after client-side navigation the
-  // sidebar and bottom nav kept highlighting the previous page. Re-creating
-  // the function whenever $page changes gives both a new reference to
-  // re-render on.
-  $: currentPath = $page.url.pathname;
+  // Check if current route is active. A plain function is enough in runes
+  // mode: the template's calls read `currentPath` (a $derived of page.url),
+  // so they re-run on navigation.
+  let currentPath = $derived(page.url.pathname);
   // Create/edit forms (/notes/new, /tasks/abc123, …): the floating "create"
   // button is redundant there and sits on top of the form's own submit button.
-  $: isEditorRoute = (/^\/(notes|tasks|links|lists)\/[^/]+$/).test(currentPath);
-  $: isActive = (path: string): boolean => {
+  let isEditorRoute = $derived((/^\/(notes|tasks|links|lists)\/[^/]+$/).test(currentPath));
+  function isActive(path: string): boolean {
     // Special case for home - only match exact path
     if (path === '/') {
       return currentPath === '/';
     }
     // For other routes, match exact path or sub-paths
     return currentPath === path || currentPath.startsWith(path + '/');
-  };
+  }
   
   // Toggle sidebar on mobile
   function toggleSidebar() {
@@ -119,15 +125,19 @@
   }
   
   // Load lists when authenticated (only once)
-  $: if (authenticated && !listsLoaded) {
-    listsLoaded = true;
-    listsStore.loadAll();
-  }
+  $effect.pre(() => {
+    if (authenticated && !listsLoaded) {
+      listsLoaded = true;
+      untrack(() => listsStore.loadAll());
+    }
+  });
   
   // Reset flag when user logs out
-  $: if (!authenticated) {
-    listsLoaded = false;
-  }
+  $effect.pre(() => {
+    if (!authenticated) {
+      listsLoaded = false;
+    }
+  });
   
   // Navigation guard - protect routes based on authentication status
   // Requirements: 8.2, 8.4
@@ -174,7 +184,7 @@
   });
   
   // Check if current page is a public route
-  $: isCurrentPagePublic = isPublicRoute($page.url.pathname);
+  let isCurrentPagePublic = $derived(isPublicRoute(page.url.pathname));
 
 </script>
 
@@ -207,8 +217,8 @@
       {#if isMobile && sidebarOpen}
         <div 
           class="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden"
-          on:click={closeSidebar}
-          on:keydown={(e) => e.key === 'Escape' && closeSidebar()}
+          onclick={closeSidebar}
+          onkeydown={(e) => e.key === 'Escape' && closeSidebar()}
           role="button"
           tabindex="0"
           aria-label="Close sidebar"
@@ -263,7 +273,7 @@
               href="/"
               data-sveltekit-preload-data="hover"
               class="hidden md:flex items-center space-x-3 px-2.5 py-2 rounded-xl text-sm font-medium transition-all {isActive('/') ? 'neu-pressed nav-active text-primary-600 dark:text-primary-400' : 'text-stone-700 dark:text-stone-300 hover:bg-stone-200/50 dark:hover:bg-stone-800/60'}"
-              on:click={closeSidebar}
+              onclick={closeSidebar}
             >
               <svg
                 class="w-[18px] h-[18px] flex-shrink-0"
@@ -285,7 +295,7 @@
               href="/notes"
               data-sveltekit-preload-data="hover"
               class="hidden md:flex items-center space-x-3 px-2.5 py-2 rounded-xl text-sm font-medium transition-all {isActive('/notes') ? 'neu-pressed nav-active text-primary-600 dark:text-primary-400' : 'text-stone-700 dark:text-stone-300 hover:bg-stone-200/50 dark:hover:bg-stone-800/60'}"
-              on:click={closeSidebar}
+              onclick={closeSidebar}
             >
               <svg
                 class="w-[18px] h-[18px] flex-shrink-0"
@@ -307,7 +317,7 @@
               href="/tasks"
               data-sveltekit-preload-data="hover"
               class="hidden md:flex items-center space-x-3 px-2.5 py-2 rounded-xl text-sm font-medium transition-all {isActive('/tasks') ? 'neu-pressed nav-active text-primary-600 dark:text-primary-400' : 'text-stone-700 dark:text-stone-300 hover:bg-stone-200/50 dark:hover:bg-stone-800/60'}"
-              on:click={closeSidebar}
+              onclick={closeSidebar}
             >
               <svg
                 class="w-[18px] h-[18px] flex-shrink-0"
@@ -329,7 +339,7 @@
               href="/links"
               data-sveltekit-preload-data="hover"
               class="hidden md:flex items-center space-x-3 px-2.5 py-2 rounded-xl text-sm font-medium transition-all {isActive('/links') ? 'neu-pressed nav-active text-primary-600 dark:text-primary-400' : 'text-stone-700 dark:text-stone-300 hover:bg-stone-200/50 dark:hover:bg-stone-800/60'}"
-              on:click={closeSidebar}
+              onclick={closeSidebar}
             >
               <svg
                 class="w-[18px] h-[18px] flex-shrink-0"
@@ -356,12 +366,12 @@
                 {#each lists as list}
                   <div class="relative group">
                     <button
-                      on:click={() => {
+                      onclick={() => {
                         // Navigate to notes page with list filter by default
                         goto(`/notes?listId=${list._id}`);
                         closeSidebar();
                       }}
-                      class="w-full flex items-center space-x-3 px-2.5 py-2 rounded-xl text-sm font-medium transition-all text-left {$page.url.searchParams.get('listId') === list._id ? 'neu-pressed nav-active text-primary-600 dark:text-primary-400' : 'text-stone-700 dark:text-stone-300 hover:bg-stone-200/50 dark:hover:bg-stone-800/60'}"
+                      class="w-full flex items-center space-x-3 px-2.5 py-2 rounded-xl text-sm font-medium transition-all text-left {page.url.searchParams.get('listId') === list._id ? 'neu-pressed nav-active text-primary-600 dark:text-primary-400' : 'text-stone-700 dark:text-stone-300 hover:bg-stone-200/50 dark:hover:bg-stone-800/60'}"
                     >
                       <span 
                         class="w-5 h-5 rounded flex items-center justify-center text-sm flex-shrink-0"
@@ -376,7 +386,8 @@
                     <div class="absolute right-2 top-1/2 -translate-y-1/2 opacity-100 can-hover:opacity-0 can-hover:group-hover:opacity-100 can-hover:group-focus-within:opacity-100 transition-opacity">
                       <div class="flex gap-1">
                         <button
-                          on:click|stopPropagation={() => {
+                          onclick={(e) => {
+                            e.stopPropagation();
                             goto(`/notes?listId=${list._id}`);
                             closeSidebar();
                           }}
@@ -398,7 +409,8 @@
                           </svg>
                         </button>
                         <button
-                          on:click|stopPropagation={() => {
+                          onclick={(e) => {
+                            e.stopPropagation();
                             goto(`/tasks?listId=${list._id}`);
                             closeSidebar();
                           }}
@@ -420,7 +432,8 @@
                           </svg>
                         </button>
                         <button
-                          on:click|stopPropagation={() => {
+                          onclick={(e) => {
+                            e.stopPropagation();
                             goto(`/links?listId=${list._id}`);
                             closeSidebar();
                           }}
@@ -452,8 +465,8 @@
             <a
               href="/lists"
               data-sveltekit-preload-data="hover"
-              class="flex items-center space-x-3 px-2.5 py-2 rounded-xl text-sm font-medium transition-all {isActive('/lists') && !$page.url.pathname.includes('/lists/') ? 'neu-pressed nav-active text-primary-600 dark:text-primary-400' : 'text-stone-700 dark:text-stone-300 hover:bg-stone-200/50 dark:hover:bg-stone-800/60'}"
-              on:click={closeSidebar}
+              class="flex items-center space-x-3 px-2.5 py-2 rounded-xl text-sm font-medium transition-all {isActive('/lists') && !page.url.pathname.includes('/lists/') ? 'neu-pressed nav-active text-primary-600 dark:text-primary-400' : 'text-stone-700 dark:text-stone-300 hover:bg-stone-200/50 dark:hover:bg-stone-800/60'}"
+              onclick={closeSidebar}
             >
               <svg
                 class="w-[18px] h-[18px] flex-shrink-0"
@@ -476,7 +489,7 @@
               href="/settings"
               data-sveltekit-preload-data="hover"
               class="flex items-center space-x-3 px-2.5 py-2 rounded-xl text-sm font-medium transition-all {isActive('/settings') ? 'neu-pressed nav-active text-primary-600 dark:text-primary-400' : 'text-stone-700 dark:text-stone-300 hover:bg-stone-200/50 dark:hover:bg-stone-800/60'}"
-              on:click={closeSidebar}
+              onclick={closeSidebar}
             >
               <svg
                 class="w-[18px] h-[18px] flex-shrink-0"
@@ -506,7 +519,7 @@
           <!-- Logout button -->
           <div class="p-3 border-t border-stone-200/70 dark:border-stone-800/60">
             <button
-              on:click={handleLogout}
+              onclick={handleLogout}
               class="w-full flex items-center space-x-3 px-2.5 py-2 rounded-xl text-sm font-medium text-error-600 dark:text-error-400 hover:bg-error-50 dark:hover:bg-error-900/20 transition-colors"
             >
               <svg
@@ -538,7 +551,7 @@
 
         <main
           class="flex-1 overflow-y-auto pb-[calc(9rem+env(safe-area-inset-bottom,0px))] md:pb-16"
-        ><ErrorBoundary><slot></slot></ErrorBoundary></main>
+        ><ErrorBoundary>{@render children?.()}</ErrorBoundary></main>
       </div>
 
       <!-- Mobile: floating create button, above the bottom nav (not on editor pages) -->
@@ -566,7 +579,7 @@
 
   {:else}
     <!-- Public layout (login/register pages) -->
-    <ErrorBoundary><slot></slot></ErrorBoundary>
+    <ErrorBoundary>{@render children?.()}</ErrorBoundary>
   {/if}
   
 </div>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { page } from '#lib/stores/page.ts';
+  import { page } from '$app/state';
   import { currentUser } from '#lib/stores/auth.ts';
   import { notificationStore } from '#lib/stores/notifications.ts';
   import { ApiError } from '#lib/types/error.ts';
@@ -13,12 +13,12 @@
   // (which POSTs; the API has no GET that changes anything).
 
   type Status = 'confirm' | 'working' | 'done' | 'invalid' | 'error';
-  let status: Status = 'confirm';
+  let status: Status = $state('confirm');
 
   async function unsubscribe() {
     status = 'working';
     try {
-      await notificationStore.unsubscribeByToken($page.params.token ?? '');
+      await notificationStore.unsubscribeByToken(page.params.token ?? '');
       status = 'done';
     } catch (error) {
       status = error instanceof ApiError && error.status === 400 ? 'invalid' : 'error';
@@ -26,7 +26,7 @@
   }
 
   // Where to send people to manage (or undo) this.
-  $: settingsHref = $currentUser ? '/settings#notifications' : '/login?redirect=%2Fsettings';
+  let settingsHref = $derived($currentUser ? '/settings#notifications' : '/login?redirect=%2Fsettings');
 </script>
 
 <svelte:head><title>Reminder emails · Notes & Tasks</title></svelte:head>
@@ -40,7 +40,7 @@
       </p>
       <button
         type="button"
-        on:click={unsubscribe}
+        onclick={unsubscribe}
         disabled={status === 'working'}
         class="w-full px-4 py-2 rounded-xl bg-primary-600 text-white text-sm font-medium disabled:opacity-60"
       >
@@ -65,7 +65,7 @@
       <p class="text-sm text-stone-600 dark:text-stone-400 mb-5" role="alert">
         We couldn't reach the server. Check your connection and try again.
       </p>
-      <button type="button" on:click={unsubscribe} class="w-full px-4 py-2 rounded-xl bg-primary-600 text-white text-sm font-medium">
+      <button type="button" onclick={unsubscribe} class="w-full px-4 py-2 rounded-xl bg-primary-600 text-white text-sm font-medium">
         Try again
       </button>
     {/if}

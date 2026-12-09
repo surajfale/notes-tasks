@@ -1,9 +1,7 @@
 <script lang="ts">
-  import { page } from '#lib/stores/page.ts';
+  import { page } from '$app/state';
   import '#lib/components/tactile/neumorphic.css';
 
-  export let open = true;
-  export let onClose: (() => void) | undefined = undefined;
 
   interface NavItem {
     label: string;
@@ -11,10 +9,26 @@
     icon: string;
   }
 
-  export let items: NavItem[] = [];
+  interface Props {
+    open?: boolean;
+    onClose?: (() => void) | undefined;
+    items?: NavItem[];
+    header?: import('svelte').Snippet;
+    lists?: import('svelte').Snippet;
+    footer?: import('svelte').Snippet;
+  }
+
+  let {
+    open = true,
+    onClose = undefined,
+    items = [],
+    header,
+    lists,
+    footer
+  }: Props = $props();
 
   function isActive(href: string): boolean {
-    return $page.url.pathname === href || $page.url.pathname.startsWith(href + '/');
+    return page.url.pathname === href || page.url.pathname.startsWith(href + '/');
   }
 
   function handleNavClick() {
@@ -29,7 +43,7 @@
 {#if open}
   <div
     class="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden"
-    on:click={onClose}
+    onclick={onClose}
     role="presentation"
   ></div>
 {/if}
@@ -44,17 +58,17 @@
   <div class="flex flex-col h-full">
     <!-- Header -->
     <div class="flex items-center justify-between px-6 py-4 border-b border-stone-200 dark:border-stone-800">
-      <slot name="header">
+      {#if header}{@render header()}{:else}
         <h1 class="text-xl font-bold text-stone-900 dark:text-stone-100">
           Notes & Tasks
         </h1>
-      </slot>
+      {/if}
 
       {#if onClose}
         <button
           type="button"
           class="md:hidden text-stone-500 hover:text-stone-700 dark:text-stone-400 dark:hover:text-stone-200"
-          on:click={onClose}
+          onclick={onClose}
           aria-label="Close sidebar"
         >
           <svg
@@ -85,7 +99,7 @@
                      {isActive(item.href)
                        ? 'neu-pressed text-primary-700 dark:text-primary-300 font-medium'
                        : 'text-stone-700 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-stone-800/60'}"
-              on:click={handleNavClick}
+              onclick={handleNavClick}
             >
               <span class="text-xl">{item.icon}</span>
               <span>{item.label}</span>
@@ -94,16 +108,16 @@
         {/each}
       </ul>
 
-      {#if $$slots.lists}
-        <div class="mt-6"><slot name="lists"></slot></div>
+      {#if lists}
+        <div class="mt-6">{@render lists?.()}</div>
       {/if}
     </nav>
 
     <!-- Footer -->
-    {#if $$slots.footer}
+    {#if footer}
       <div
         class="px-4 py-4 border-t border-stone-200 dark:border-stone-800"
-      ><slot name="footer"></slot></div>
+      >{@render footer?.()}</div>
     {/if}
   </div>
 </aside>

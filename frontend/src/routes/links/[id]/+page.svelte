@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { page } from '#lib/stores/page.ts';
+  import { page } from '$app/state';
   import { goto } from '$app/navigation';
   import { linksStore } from '#lib/stores/links.ts';
   import CreateLink from '#lib/components/links/CreateLink.svelte';
@@ -8,8 +8,8 @@
   import { LoadingOverlay, ErrorMessage } from '#lib/components/ui/index.ts';
   import '#lib/components/tactile/neumorphic.css';
 
-  $: linkId = $page.params.id;
-  $: link = $linksStore.items.find((l) => l._id === linkId);
+  let linkId = $derived(page.params.id);
+  let link = $derived($linksStore.items.find((l) => l._id === linkId));
 
   onMount(async () => {
     if (!link) {

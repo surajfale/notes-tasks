@@ -1,7 +1,9 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
+
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
-  import { page } from '#lib/stores/page.ts';
+  import { page } from '$app/state';
   import { linksStore } from '#lib/stores/links.ts';
   import { listsStore } from '#lib/stores/lists.ts';
   import LinkCard from '#lib/components/links/LinkCard.svelte';
@@ -13,29 +15,15 @@
   import type { Link, LinkFilters } from '#lib/types/link.ts';
 
   // Filter state
-  let selectedListId = '';
-  let showArchived = false;
-  let selectedTags: string[] = [];
-  let searchQuery = '';
+  let selectedListId = $state('');
+  let showArchived = $state(false);
+  let selectedTags: string[] = $state([]);
+  let searchQuery = $state('');
   let searchDebounceTimer: ReturnType<typeof setTimeout>;
-  let showFilters = false;
+  let showFilters = $state(false);
 
-  // Count of active filters beyond search, shown as a badge on the Filters toggle
-  $: activeFilterCount = (selectedListId ? 1 : 0) + (showArchived ? 1 : 0) + selectedTags.length;
 
-  // Read listId from URL parameters
-  $: {
-    const listIdParam = $page.url.searchParams.get('listId');
-    if (listIdParam && listIdParam !== selectedListId) {
-      selectedListId = listIdParam;
-      if (typeof window !== 'undefined') {
-        loadLinks();
-      }
-    }
-  }
 
-  // Get all unique tags from links
-  $: allTags = Array.from(new Set((Array.isArray($linksStore.items) ? $linksStore.items : []).flatMap((link) => link.tags || []))).sort();
 
   // Load links and lists on mount
   onMount(async () => {
@@ -123,7 +111,23 @@
     loadLinks();
   }
 
-  $: hasActiveFilters = selectedListId || showArchived || selectedTags.length > 0 || searchQuery;
+  // Read listId from URL parameters
+  // Depends only on the URL and selectedListId (as the old `$:` did); the
+  // load itself is untracked so its internal reads don't re-trigger this.
+  $effect.pre(() => {
+    const listIdParam = page.url.searchParams.get('listId');
+    if (listIdParam && listIdParam !== selectedListId) {
+      selectedListId = listIdParam;
+      if (typeof window !== 'undefined') {
+        untrack(() => loadLinks());
+      }
+    }
+  });
+  // Count of active filters beyond search, shown as a badge on the Filters toggle
+  let activeFilterCount = $derived((selectedListId ? 1 : 0) + (showArchived ? 1 : 0) + selectedTags.length);
+  // Get all unique tags from links
+  let allTags = $derived(Array.from(new Set((Array.isArray($linksStore.items) ? $linksStore.items : []).flatMap((link) => link.tags || []))).sort());
+  let hasActiveFilters = $derived(selectedListId || showArchived || selectedTags.length > 0 || searchQuery);
 </script>
 
 <svelte:head><title>Links</title></svelte:head>
@@ -133,12 +137,14 @@
     title="Links"
     description="{$linksStore.items.length} {$linksStore.items.length === 1 ? 'link' : 'links'}"
   >
-    <svelte:fragment slot="actions">
-      <!-- Hidden on mobile: the floating create button already covers this there. -->
-      <Button variant="primary" on:click={handleCreateLink} fullWidth={false} class="hidden md:inline-flex">
-        Create Link
-      </Button>
-    </svelte:fragment>
+    {#snippet actions()}
+      
+        <!-- Hidden on mobile: the floating create button already covers this there. -->
+        <Button variant="primary" on:click={handleCreateLink} fullWidth={false} class="hidden md:inline-flex">
+          Create Link
+        </Button>
+      
+      {/snippet}
   </PageHeader>
 
   <!-- Search + filters toggle -->
@@ -153,7 +159,7 @@
     </div>
     <button
       type="button"
-      on:click={() => showFilters = !showFilters}
+      onclick={() => showFilters = !showFilters}
       aria-expanded={showFilters}
       class="flex items-center gap-2 px-4 min-h-[44px] rounded-2xl text-sm font-medium transition-all flex-shrink-0
              {showFilters || activeFilterCount > 0
@@ -195,7 +201,7 @@
           <select
             id="list-filter"
             bind:value={selectedListId}
-            on:change={handleListFilterChange}
+            onchange={handleListFilterChange}
             class="w-full px-4 py-3 min-h-[44px] text-base rounded-2xl neu-pressed
                    text-stone-900 dark:text-stone-100
                    focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
@@ -215,7 +221,7 @@
               <input
                 type="checkbox"
                 checked={showArchived}
-                on:change={handleArchiveFilterChange}
+                onchange={handleArchiveFilterChange}
                 class="w-5 h-5 text-primary-600 border-stone-300 rounded focus:ring-primary-500"
               />
             <span class="text-sm font-medium text-stone-700 dark:text-stone-300">
@@ -227,7 +233,7 @@
           <!-- Clear filters -->
           {#if hasActiveFilters}
             <button
-              on:click={clearAllFilters}
+              onclick={clearAllFilters}
               class="text-sm sm:text-base text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium min-h-[44px] px-4"
           >
             Clear Filters
@@ -239,13 +245,13 @@
         {#if allTags.length > 0}
           <div>
             <div class="flex items-center justify-between mb-2">
-              <!-- svelte-ignore a11y-label-has-associated-control -->
+              <!-- svelte-ignore a11y_label_has_associated_control -->
             <label class="block text-sm font-medium text-stone-700 dark:text-stone-300">
               Filter by Tags
             </label>
               {#if selectedTags.length > 0}
                 <button
-                  on:click={clearTagFilters}
+                  onclick={clearTagFilters}
                   class="text-xs text-stone-600 dark:text-stone-400 hover:text-stone-700 dark:hover:text-stone-300"
               >
                 Clear tags
@@ -284,16 +290,18 @@
       title="No links found"
       description={hasActiveFilters ? 'Try adjusting your filters' : 'Get started by creating a new link'}
     >
-      <svelte:fragment slot="icon">
-        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
-          ></path>
-        </svg>
-      </svelte:fragment>
+      {#snippet icon()}
+                  
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
+            ></path>
+          </svg>
+        
+                  {/snippet}
       {#if !hasActiveFilters}
         <Button variant="primary" on:click={handleCreateLink}>
           Create Link
