@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { notificationStore } from '$lib/stores/notifications';
-  import type { IsoWeekday, ReminderFrequency, TaskReminder } from '$lib/types/task';
+  import { notificationStore } from '#lib/stores/notifications.ts';
+  import type { IsoWeekday, ReminderFrequency, TaskReminder } from '#lib/types/task.ts';
   import {
     MAX_REMINDERS,
     MAX_INTERVAL,
@@ -16,8 +16,8 @@
     toLocalInputs,
     upcomingAt,
     validateReminder
-  } from '$lib/utils/reminders';
-  import '$lib/components/tactile/neumorphic.css';
+  } from '#lib/utils/reminders.ts';
+  import '#lib/components/tactile/neumorphic.css';
 
   /** The task's reminders; edited in place. */
   export let reminders: TaskReminder[] = [];

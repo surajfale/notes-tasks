@@ -8,10 +8,10 @@
  */
 
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
-import type { Note } from '$lib/types/note';
-import type { Task } from '$lib/types/task';
-import type { List } from '$lib/types/list';
-import type { Link } from '$lib/types/link';
+import type { Note } from '#lib/types/note.ts';
+import type { Task } from '#lib/types/task.ts';
+import type { List } from '#lib/types/list.ts';
+import type { Link } from '#lib/types/link.ts';
 
 /**
  * Sync status for offline data

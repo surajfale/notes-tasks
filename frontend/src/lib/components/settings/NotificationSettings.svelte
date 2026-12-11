@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { notificationStore } from '$lib/stores/notifications';
-  import { Button, Card, LoadingSpinner, ErrorMessage } from '$lib/components/ui';
-  import type { NotificationPreferences } from '$lib/types/notification';
-  import { pushNotificationManager } from '$lib/services/pushNotificationManager';
-  import '$lib/components/tactile/neumorphic.css';
+  import { notificationStore } from '#lib/stores/notifications.ts';
+  import { Button, Card, LoadingSpinner, ErrorMessage } from '#lib/components/ui/index.ts';
+  import type { NotificationPreferences } from '#lib/types/notification.ts';
+  import { pushNotificationManager } from '#lib/services/pushNotificationManager.ts';
+  import '#lib/components/tactile/neumorphic.css';
 
   // Component state
   let isLoading = false;

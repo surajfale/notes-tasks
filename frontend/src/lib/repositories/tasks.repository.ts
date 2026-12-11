@@ -1,16 +1,16 @@
 // Tasks repository
 
-import { browser } from '$app/environment';
-import { apiClient } from '$lib/api/client';
-import { API_ENDPOINTS } from '$lib/api/endpoints';
-import { offlineStorage } from '$lib/storage/offline';
-import { syncService } from '$lib/storage/sync';
+import { browser } from '$app/env';
+import { apiClient } from '#lib/api/client.ts';
+import { API_ENDPOINTS } from '#lib/api/endpoints.ts';
+import { offlineStorage } from '#lib/storage/offline.ts';
+import { syncService } from '#lib/storage/sync.ts';
 import type {
   Task,
   CreateTaskData,
   UpdateTaskData,
   TaskFilters
-} from '$lib/types/task';
+} from '#lib/types/task.ts';
 
 /**
  * Normalize a task from the API (or older offline storage) so `reminders`
@@ -67,7 +67,7 @@ export const tasksRepository = {
     const tasks = await apiClient.get<Task[]>(`${API_ENDPOINTS.TASKS.BASE}${query}`);
     
     // Ensure reminders exist on all tasks
-    return tasks.map(task => normalizeTask(task));
+    return tasks.map((task) => normalizeTask(task));
   },
 
   /**

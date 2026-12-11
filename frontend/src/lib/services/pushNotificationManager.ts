@@ -1,6 +1,6 @@
-import { apiClient } from '$lib/api/client';
-import { notificationsRepository } from '$lib/repositories/notifications.repository';
-import { API_ENDPOINTS } from '$lib/api/endpoints';
+import { apiClient } from '#lib/api/client.ts';
+import { notificationsRepository } from '#lib/repositories/notifications.repository.ts';
+import { API_ENDPOINTS } from '#lib/api/endpoints.ts';
 
 /**
  * Push Notification Manager

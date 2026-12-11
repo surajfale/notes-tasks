@@ -12,7 +12,7 @@
   import { cubicOut } from 'svelte/easing';
   import TactilePinButton from './TactilePinButton.svelte';
   import TactileContentDrawer from './TactileContentDrawer.svelte';
-  import type { TactileNote } from '$lib/types/tactileNote';
+  import type { TactileNote } from '#lib/types/tactileNote.ts';
   import './neumorphic.css';
 
   interface BodyEditorProps {

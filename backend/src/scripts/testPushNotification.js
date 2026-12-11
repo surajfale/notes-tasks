@@ -4,7 +4,7 @@
 
 require('dotenv').config();
 const mongoose = require('mongoose');
-const User = require('../models/User');
+require('../models/User'); // registers the model for populate('userId')
 const NotificationPreference = require('../models/NotificationPreference');
 const pushNotificationService = require('../services/pushNotificationService');
 

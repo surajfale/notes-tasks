@@ -1,12 +1,12 @@
 // Notification preferences repository
 
-import { apiClient } from '$lib/api/client';
-import { API_ENDPOINTS } from '$lib/api/endpoints';
+import { apiClient } from '#lib/api/client.ts';
+import { API_ENDPOINTS } from '#lib/api/endpoints.ts';
 import type {
   NotificationPreferences,
   NotificationPreferencesResponse,
   UpdateNotificationPreferencesData
-} from '$lib/types/notification';
+} from '#lib/types/notification.ts';
 
 /**
  * Notification preferences repository for handling notification-related API calls

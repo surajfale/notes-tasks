@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { escapeHtml, renderLinks } from '$lib/utils/markdownSafety';
+  import { escapeHtml, renderLinks } from '#lib/utils/markdownSafety.ts';
 
   export let content: string = '';
   export let maxLength: number = 0; // 0 means no truncation

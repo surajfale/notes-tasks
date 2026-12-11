@@ -1,8 +1,8 @@
 <script lang="ts">
-  import MarkdownRenderer from '$lib/components/ui/MarkdownRenderer.svelte';
-  import Tag from '$lib/components/ui/Tag.svelte';
-  import { formatRelativeDate } from '$lib/utils/date';
-  import type { Note } from '$lib/types/note';
+  import MarkdownRenderer from '#lib/components/ui/MarkdownRenderer.svelte';
+  import Tag from '#lib/components/ui/Tag.svelte';
+  import { formatRelativeDate } from '#lib/utils/date.ts';
+  import type { Note } from '#lib/types/note.ts';
 
   export let note: Note;
   export let forExport: boolean = false;

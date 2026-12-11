@@ -1,10 +1,10 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { get } from 'svelte/store';
 
-vi.mock('$app/environment', () => ({ browser: true }));
+vi.mock('$app/env', () => ({ browser: true }));
 
 const updateTheme = vi.fn();
-vi.mock('$lib/repositories/auth.repository', () => ({
+vi.mock('#lib/repositories/auth.repository.ts', () => ({
   authRepository: {
     updateTheme: (...args: unknown[]) => updateTheme(...args),
     getCurrentUser: vi.fn(),
@@ -64,7 +64,7 @@ describe('themeSync', () => {
   async function loadSignedIn(user = USER) {
     const mods = await load();
     // Seed the auth store with a signed-in user via its login flow.
-    const repo = await import('$lib/repositories/auth.repository');
+    const repo = await import('#lib/repositories/auth.repository.ts');
     (repo.authRepository.login as ReturnType<typeof vi.fn>).mockResolvedValue({ token: 't', user });
     await mods.authStore.login(user.username, 'x');
     return mods;

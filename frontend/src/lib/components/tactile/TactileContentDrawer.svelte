@@ -7,8 +7,8 @@
    * plus a simulated "AI tidy-up" — see mockAiEnhance.ts for why this isn't
    * a real backend call.
    */
-  import MarkdownRenderer from '$lib/components/ui/MarkdownRenderer.svelte';
-  import { mockEnhanceText } from '$lib/utils/mockAiEnhance';
+  import MarkdownRenderer from '#lib/components/ui/MarkdownRenderer.svelte';
+  import { mockEnhanceText } from '#lib/utils/mockAiEnhance.ts';
   import './neumorphic.css';
 
   interface Props {

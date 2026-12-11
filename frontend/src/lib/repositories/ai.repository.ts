@@ -1,14 +1,14 @@
 // AI repository for content enhancement
 
-import { apiClient } from '$lib/api/client';
-import { API_ENDPOINTS } from '$lib/api/endpoints';
-import { ApiError } from '$lib/types/error';
+import { apiClient } from '#lib/api/client.ts';
+import { API_ENDPOINTS } from '#lib/api/endpoints.ts';
+import { ApiError } from '#lib/types/error.ts';
 import type {
   EnhanceContentRequest,
   EnhanceContentResponse,
   ContentType,
   ToneStyle
-} from '$lib/types/ai';
+} from '#lib/types/ai.ts';
 
 /**
  * AI repository for handling AI-related API calls

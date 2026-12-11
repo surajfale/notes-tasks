@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { ChecklistItem } from '$lib/types/task';
-  import Button from '$lib/components/ui/Button.svelte';
-  import '$lib/components/tactile/neumorphic.css';
+  import type { ChecklistItem } from '#lib/types/task.ts';
+  import Button from '#lib/components/ui/Button.svelte';
+  import '#lib/components/tactile/neumorphic.css';
 
   export let items: ChecklistItem[] = [];
   export let disabled = false;

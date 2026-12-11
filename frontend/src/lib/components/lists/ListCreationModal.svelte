@@ -1,11 +1,11 @@
 <script lang="ts">
   import { createEventDispatcher } from 'svelte';
-  import Modal from '$lib/components/ui/Modal.svelte';
-  import Input from '$lib/components/ui/Input.svelte';
-  import Button from '$lib/components/ui/Button.svelte';
-  import type { List, CreateListData, UpdateListData } from '$lib/types/list';
-  import { validateListForm } from '$lib/utils/validation';
-  import '$lib/components/tactile/neumorphic.css';
+  import Modal from '#lib/components/ui/Modal.svelte';
+  import Input from '#lib/components/ui/Input.svelte';
+  import Button from '#lib/components/ui/Button.svelte';
+  import type { List, CreateListData, UpdateListData } from '#lib/types/list.ts';
+  import { validateListForm } from '#lib/utils/validation.ts';
+  import '#lib/components/tactile/neumorphic.css';
 
   export let open = false;
   export let list: List | null = null;

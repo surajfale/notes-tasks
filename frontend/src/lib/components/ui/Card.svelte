@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/components/tactile/neumorphic.css';
+  import '#lib/components/tactile/neumorphic.css';
 
   let className = '';
   export { className as class };

@@ -10,7 +10,7 @@
  * (or nobody) takes over.
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { offlineStorage } from './offline';
 import { syncService } from './sync';
 

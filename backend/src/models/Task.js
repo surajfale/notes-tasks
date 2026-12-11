@@ -35,7 +35,8 @@ const reminderSchema = new mongoose.Schema({
 
 // Cross-field rules: the interval cap depends on the frequency, and there
 // must be at least one channel to deliver on.
-reminderSchema.pre('validate', function (next) {
+// Mongoose 9: pre middleware gets no `next()`; a sync hook just returns.
+reminderSchema.pre('validate', function () {
   const frequency = this.repeat?.frequency || 'none';
   if ((this.repeat?.interval || 1) > MAX_INTERVAL[frequency]) {
     this.invalidate('repeat.interval', `Repeat interval cannot exceed ${MAX_INTERVAL[frequency]} for ${frequency}`);
@@ -43,7 +44,6 @@ reminderSchema.pre('validate', function (next) {
   if (!this.channels?.email && !this.channels?.push) {
     this.invalidate('channels', 'Choose at least one channel (email or browser)');
   }
-  next();
 });
 
 const taskSchema = new mongoose.Schema(
@@ -161,14 +161,13 @@ taskSchema.index({ 'reminders.nextFireAt': 1, isCompleted: 1 });
 // Keep each reminder's nextFireAt in step with its rule. Runs on create,
 // update and completion toggles alike (they all go through save()), so the
 // scheduler never needs to know why a reminder changed.
-taskSchema.pre('save', function (next) {
+taskSchema.pre('save', function () {
   if (this.isModified('reminders') || this.isModified('isCompleted')) {
     const now = new Date();
     for (const reminder of this.reminders) {
       reminder.nextFireAt = computeNextFireAt(reminder, now);
     }
   }
-  next();
 });
 
 // Transform output

@@ -2,16 +2,16 @@
   import { onMount } from 'svelte';
   import Modal from './Modal.svelte';
   import Button from './Button.svelte';
-  import NotePreview from '$lib/components/notes/NotePreview.svelte';
-  import type { Note } from '$lib/types/note';
-  import { formatNoteForWhatsApp, shareText, shareImage } from '$lib/utils/share';
+  import NotePreview from '#lib/components/notes/NotePreview.svelte';
+  import type { Note } from '#lib/types/note.ts';
+  import { formatNoteForWhatsApp, shareText, shareImage } from '#lib/utils/share.ts';
   import {
     elementToBlob,
     generateNoteImageFilename,
     getCurrentTheme,
     getThemeBackgroundColor
-  } from '$lib/utils/imageGenerator';
-  import '$lib/components/tactile/neumorphic.css';
+  } from '#lib/utils/imageGenerator.ts';
+  import '#lib/components/tactile/neumorphic.css';
 
   export let open: boolean = false;
   export let note: Note;

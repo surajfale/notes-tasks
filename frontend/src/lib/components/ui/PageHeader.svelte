@@ -1,11 +1,17 @@
 <script lang="ts">
-  import SyncButton from '$lib/components/sync/SyncButton.svelte';
+  import type { Snippet } from 'svelte';
+  import SyncButton from '#lib/components/sync/SyncButton.svelte';
 
-  export let title: string;
-  export let description = '';
-  // Mobile-only sync button (replaces pull-to-refresh in the installed app).
-  // Off for pages that shouldn't offer it.
-  export let showSync = true;
+  interface Props {
+    title: string;
+    /** Plain text, or a snippet for rich content (counts, inline markup). */
+    description?: string | Snippet;
+    /** Mobile-only sync button (replaces pull-to-refresh in the installed app). Off for pages that shouldn't offer it. */
+    showSync?: boolean;
+    actions?: Snippet;
+  }
+
+  let { title, description = '', showSync = true, actions }: Props = $props();
 </script>
 
 <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6 sm:mb-8">
@@ -14,9 +20,9 @@
       <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-brand-gradient w-fit">
         {title}
       </h1>
-      {#if $$slots.description}
+      {#if typeof description === 'function'}
         <p class="mt-1.5 text-sm sm:text-base text-stone-500 dark:text-stone-400">
-          <slot name="description" />
+          {@render description()}
         </p>
       {:else if description}
         <p class="mt-1.5 text-sm sm:text-base text-stone-500 dark:text-stone-400">
@@ -30,9 +36,9 @@
     {/if}
   </div>
 
-  {#if $$slots.actions}
+  {#if actions}
     <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-      <slot name="actions" />
+      {@render actions()}
     </div>
   {/if}
 </div>

@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { listsStore } from '$lib/stores/lists';
-  import Button from '$lib/components/ui/Button.svelte';
-  import ListCard from '$lib/components/lists/ListCard.svelte';
-  import ListCreationModal from '$lib/components/lists/ListCreationModal.svelte';
-  import { LoadingOverlay, ErrorMessage, PageHeader, EmptyState } from '$lib/components/ui';
-  import type { List, CreateListData, UpdateListData } from '$lib/types/list';
+  import { listsStore } from '#lib/stores/lists.ts';
+  import Button from '#lib/components/ui/Button.svelte';
+  import ListCard from '#lib/components/lists/ListCard.svelte';
+  import ListCreationModal from '#lib/components/lists/ListCreationModal.svelte';
+  import { LoadingOverlay, ErrorMessage, PageHeader, EmptyState } from '#lib/components/ui/index.ts';
+  import type { List, CreateListData, UpdateListData } from '#lib/types/list.ts';
 
   let showModal = false;
   let editingList: List | null = null;
@@ -59,7 +59,7 @@
 
 <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 max-w-7xl">
   <PageHeader title="Lists" description="Organize your notes and tasks into lists">
-    <svelte:fragment slot="actions">
+    {#snippet actions()}
       <Button variant="primary" on:click={openCreateModal} fullWidth={false}>
         <svg class="w-5 h-5 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
@@ -67,7 +67,7 @@
         <span class="hidden sm:inline">Create List</span>
         <span class="sm:hidden">New</span>
       </Button>
-    </svelte:fragment>
+    {/snippet}
   </PageHeader>
 
   <!-- Error state -->
@@ -85,11 +85,11 @@
       title="No lists yet"
       description="Create your first list to organize your notes and tasks"
     >
-      <svelte:fragment slot="icon">
+      {#snippet icon()}
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
         </svg>
-      </svelte:fragment>
+      {/snippet}
       <Button variant="primary" on:click={openCreateModal}>
         Create Your First List
       </Button>

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { browser } from '$app/environment';
-  import '$lib/components/tactile/neumorphic.css';
+  import { browser } from '$app/env';
+  import '#lib/components/tactile/neumorphic.css';
 
   export let open = false;
   export let title = '';
@@ -21,12 +21,12 @@
     triggerEl = null;
   }
 
-  $: maxWidthClass = {
+  $: maxWidthClass = ({
     sm: 'max-w-sm',
     md: 'max-w-md',
     lg: 'max-w-2xl',
     xl: 'max-w-4xl'
-  }[size];
+  })[size];
 
   function handleClose() {
     if (onClose) {
@@ -49,7 +49,7 @@
   }
 </script>
 
-<svelte:window on:keydown={handleKeydown} />
+<svelte:window on:keydown={handleKeydown}></svelte:window>
 
 {#if open}
   <!-- svelte-ignore a11y-click-events-have-key-events -->
@@ -83,21 +83,33 @@
             on:click={handleClose}
             aria-label="Close modal"
           >
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
             </svg>
           </button>
         </div>
       {/if}
 
-      <div class="px-6 pt-4 overflow-y-auto flex-1 {$$slots.footer ? 'pb-4' : 'pb-[calc(1rem+env(safe-area-inset-bottom,0px))]'}">
-        <slot />
-      </div>
+      <div
+        class="px-6 pt-4 overflow-y-auto flex-1 {$$slots.footer
+          ? 'pb-4'
+          : 'pb-[calc(1rem+env(safe-area-inset-bottom,0px))]'}"
+      ><slot></slot></div>
 
       {#if $$slots.footer}
-        <div class="px-6 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] border-t border-stone-100 dark:border-stone-800">
-          <slot name="footer" />
-        </div>
+        <div
+          class="px-6 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] border-t border-stone-100 dark:border-stone-800"
+        ><slot name="footer"></slot></div>
       {/if}
     </div>
   </div>

@@ -148,7 +148,7 @@ Netlify creates deploy previews for pull requests:
 ### 404 Errors on Refresh
 
 - Verify the redirect rule in `netlify.toml`
-- Ensure `fallback: 'index.html'` is set in `svelte.config.js`
+- Ensure `fallback: 'index.html'` is set in the adapter options in `frontend/vite.config.ts`
 
 ### API Connection Issues
 

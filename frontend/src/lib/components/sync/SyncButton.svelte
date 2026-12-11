@@ -12,8 +12,8 @@
 -->
 <script lang="ts">
   import { get } from 'svelte/store';
-  import { syncService, isSyncing, isOnline, pendingCount, syncErrors } from '$lib/storage/sync';
-  import '$lib/components/tactile/neumorphic.css';
+  import { syncService, isSyncing, isOnline, pendingCount, syncErrors } from '#lib/storage/sync.ts';
+  import '#lib/components/tactile/neumorphic.css';
 
   let className = '';
   export { className as class };

@@ -8,7 +8,7 @@
  * `data-drag-row`, applies `animate:flip` to it, and passes the current
  * item array + a setter — this module owns no data, only the gesture.
  */
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 export interface DragReorderController {
   readonly draggingId: string | null;

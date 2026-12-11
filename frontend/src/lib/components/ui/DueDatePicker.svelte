@@ -10,8 +10,8 @@
     addDays,
     isToday,
     isTomorrow
-  } from '$lib/utils/date';
-  import '$lib/components/tactile/neumorphic.css';
+  } from '#lib/utils/date.ts';
+  import '#lib/components/tactile/neumorphic.css';
 
   export let value: Date | null = null;
   export let label = 'Due Date';

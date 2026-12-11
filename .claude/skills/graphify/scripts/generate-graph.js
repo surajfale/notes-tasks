@@ -24,7 +24,7 @@ const SCAN_TARGETS = [
     app: 'frontend',
     root: path.join(ROOT, 'frontend', 'src'),
     exts: ['.ts', '.svelte'],
-    alias: { from: '$lib', to: path.join(ROOT, 'frontend', 'src', 'lib') },
+    alias: { from: '#lib', to: path.join(ROOT, 'frontend', 'src', 'lib') },
   },
 ];
 
@@ -155,7 +155,7 @@ function render() {
 
   sections.push('## How this was built\n');
   sections.push(
-    'The generator resolves relative (`./`, `../`) and `$lib/...` specifiers to real files via `require()`/`import ... from`/`export ... from`/dynamic `import()` regex extraction — no bundler, no execution. ' +
+    'The generator resolves relative (`./`, `../`) and `#lib/...` specifiers to real files via `require()`/`import ... from`/`export ... from`/dynamic `import()` regex extraction — no bundler, no execution. ' +
     'It intentionally ignores bare-specifier imports (npm packages, `svelte/store`, `$app/*`, etc.) since those are external to this repo\'s own module graph. ' +
     'Edges between `frontend` and `backend` are never inferred here because the two are separate npm projects that only talk over HTTP — see `frontend/src/lib/api/client.ts` and `backend/src/routes/` for that boundary.'
   );

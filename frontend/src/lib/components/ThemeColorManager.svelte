@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { themeStore } from '$lib/stores/theme';
-  import { browser } from '$app/environment';
+  import { themeStore } from '#lib/stores/theme.ts';
+  import { browser } from '$app/env';
 
   // Update theme-color meta tag when theme changes
   $: if (browser) {

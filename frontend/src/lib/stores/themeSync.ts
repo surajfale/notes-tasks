@@ -15,11 +15,11 @@
  */
 
 import { get } from 'svelte/store';
-import { browser } from '$app/environment';
-import { authRepository } from '$lib/repositories/auth.repository';
+import { browser } from '$app/env';
+import { authRepository } from '#lib/repositories/auth.repository.ts';
 import { authStore } from './auth';
 import { themeStore, THEME_PALETTES, type ThemePalette } from './theme';
-import type { User } from '$lib/types/user';
+import type { User } from '#lib/types/user.ts';
 
 const PENDING_KEY = 'theme-palette-pending';
 

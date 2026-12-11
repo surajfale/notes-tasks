@@ -1,12 +1,12 @@
 <script lang="ts">
   import { createEventDispatcher } from 'svelte';
-  import type { Link } from '$lib/types/link';
-  import Tag from '$lib/components/ui/Tag.svelte';
-  import PendingBadge from '$lib/components/sync/PendingBadge.svelte';
-  import { linksStore } from '$lib/stores/links';
-  import { listsStore } from '$lib/stores/lists';
-  import { isLinkPending } from '$lib/stores/syncStatus';
-  import '$lib/components/tactile/neumorphic.css';
+  import type { Link } from '#lib/types/link.ts';
+  import Tag from '#lib/components/ui/Tag.svelte';
+  import PendingBadge from '#lib/components/sync/PendingBadge.svelte';
+  import { linksStore } from '#lib/stores/links.ts';
+  import { listsStore } from '#lib/stores/lists.ts';
+  import { isLinkPending } from '#lib/stores/syncStatus.ts';
+  import '#lib/components/tactile/neumorphic.css';
 
   export let link: Link;
 

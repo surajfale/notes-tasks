@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/components/tactile/neumorphic.css';
+  import '#lib/components/tactile/neumorphic.css';
 
   export let isActive: (path: string) => boolean;
   export let onMore: () => void;

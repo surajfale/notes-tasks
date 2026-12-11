@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { themeStore } from '$lib/stores/theme';
-  import { browser } from '$app/environment';
-  
+  import { themeStore } from '#lib/stores/theme.ts';
+  import { browser } from '$app/env';
+
   let showDebug = false;
   let cssVars: Record<string, string> = {};
   

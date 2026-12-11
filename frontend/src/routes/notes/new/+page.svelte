@@ -1,17 +1,17 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import { notesStore } from '$lib/stores/notes';
-  import { listsStore } from '$lib/stores/lists';
-  import Button from '$lib/components/ui/Button.svelte';
-  import Input from '$lib/components/ui/Input.svelte';
-  import MarkdownEditor from '$lib/components/ui/MarkdownEditor.svelte';
-  import ListSelector from '$lib/components/lists/ListSelector.svelte';
-  import { PageHeader } from '$lib/components/ui';
-  import '$lib/components/tactile/neumorphic.css';
+  import { notesStore } from '#lib/stores/notes.ts';
+  import { listsStore } from '#lib/stores/lists.ts';
+  import Button from '#lib/components/ui/Button.svelte';
+  import Input from '#lib/components/ui/Input.svelte';
+  import MarkdownEditor from '#lib/components/ui/MarkdownEditor.svelte';
+  import ListSelector from '#lib/components/lists/ListSelector.svelte';
+  import { PageHeader } from '#lib/components/ui/index.ts';
+  import '#lib/components/tactile/neumorphic.css';
 
   import { onMount } from 'svelte';
-  import { validateNoteForm } from '$lib/utils/validation';
-  import { aiRepository } from '$lib/repositories/ai.repository';
+  import { validateNoteForm } from '#lib/utils/validation.ts';
+  import { aiRepository } from '#lib/repositories/ai.repository.ts';
 
   let title = '';
   let body = '';

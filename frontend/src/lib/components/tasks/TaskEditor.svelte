@@ -1,20 +1,20 @@
 <script lang="ts">
   import { createEventDispatcher } from 'svelte';
-  import Input from '$lib/components/ui/Input.svelte';
-  import Button from '$lib/components/ui/Button.svelte';
-  import MarkdownEditor from '$lib/components/ui/MarkdownEditor.svelte';
-  import ListSelector from '$lib/components/lists/ListSelector.svelte';
-  import ChecklistEditor from '$lib/components/tasks/ChecklistEditor.svelte';
-  import DueDatePicker from '$lib/components/ui/DueDatePicker.svelte';
-  import ReminderEditor from '$lib/components/tasks/ReminderEditor.svelte';
-  import '$lib/components/tactile/neumorphic.css';
+  import Input from '#lib/components/ui/Input.svelte';
+  import Button from '#lib/components/ui/Button.svelte';
+  import MarkdownEditor from '#lib/components/ui/MarkdownEditor.svelte';
+  import ListSelector from '#lib/components/lists/ListSelector.svelte';
+  import ChecklistEditor from '#lib/components/tasks/ChecklistEditor.svelte';
+  import DueDatePicker from '#lib/components/ui/DueDatePicker.svelte';
+  import ReminderEditor from '#lib/components/tasks/ReminderEditor.svelte';
+  import '#lib/components/tactile/neumorphic.css';
 
-  import { listsStore } from '$lib/stores/lists';
-  import { aiRepository } from '$lib/repositories/ai.repository';
-  import type { Task, CreateTaskData, UpdateTaskData, TaskPriority, ChecklistItem, TaskReminder } from '$lib/types/task';
-  import { validateTaskForm } from '$lib/utils/validation';
-  import { validateReminder } from '$lib/utils/reminders';
-  import { formatDateForInput, parseDateInput } from '$lib/utils/date';
+  import { listsStore } from '#lib/stores/lists.ts';
+  import { aiRepository } from '#lib/repositories/ai.repository.ts';
+  import type { Task, CreateTaskData, UpdateTaskData, TaskPriority, ChecklistItem, TaskReminder } from '#lib/types/task.ts';
+  import { validateTaskForm } from '#lib/utils/validation.ts';
+  import { validateReminder } from '#lib/utils/reminders.ts';
+  import { formatDateForInput, parseDateInput } from '#lib/utils/date.ts';
 
   export let task: Task | null = null;
   export let isSubmitting = false;

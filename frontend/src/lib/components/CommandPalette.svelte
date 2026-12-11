@@ -1,8 +1,8 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import { themeStore, THEME_PALETTES, PALETTE_OPTIONS } from '$lib/stores/theme';
-  import { chooseThemePalette } from '$lib/stores/themeSync';
-  import '$lib/components/tactile/neumorphic.css';
+  import { themeStore, THEME_PALETTES, PALETTE_OPTIONS } from '#lib/stores/theme.ts';
+  import { chooseThemePalette } from '#lib/stores/themeSync.ts';
+  import '#lib/components/tactile/neumorphic.css';
   import { tick } from 'svelte';
 
   // Toggled by Cmd/Ctrl+K in +layout.svelte's handleGlobalKeydown.

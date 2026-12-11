@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import type { TaskReminder } from '$lib/types/task';
+import type { TaskReminder } from '#lib/types/task.ts';
 import {
   describeChannels,
   describeRepeat,

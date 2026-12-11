@@ -156,7 +156,7 @@ notificationLogSchema.statics.updateNotificationStatus = async function(emailId,
       ...(errorMessage && { errorMessage }),
       updatedAt: new Date()
     },
-    { new: true }
+    { returnDocument: 'after' }
   );
 };
 

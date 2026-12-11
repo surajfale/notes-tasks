@@ -10,8 +10,8 @@
   import { cubicOut } from 'svelte/easing';
   import TactilePinButton from './TactilePinButton.svelte';
   import TactileContentDrawer from './TactileContentDrawer.svelte';
-  import { triggerHaptic } from '$lib/utils/audioFeedback';
-  import { LIST_SWATCHES, type TactileList } from '$lib/types/tactileList';
+  import { triggerHaptic } from '#lib/utils/audioFeedback.ts';
+  import { LIST_SWATCHES, type TactileList } from '#lib/types/tactileList.ts';
   import './neumorphic.css';
 
   interface Props {

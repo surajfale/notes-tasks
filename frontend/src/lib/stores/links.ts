@@ -1,10 +1,10 @@
 // Links store for state management
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { writable, get } from 'svelte/store';
-import { linksRepository } from '$lib/repositories/links.repository';
-import { offlineStorage } from '$lib/storage/offline';
-import type { Link, CreateLinkData, UpdateLinkData, LinkFilters } from '$lib/types/link';
+import { linksRepository } from '#lib/repositories/links.repository.ts';
+import { offlineStorage } from '#lib/storage/offline.ts';
+import type { Link, CreateLinkData, UpdateLinkData, LinkFilters } from '#lib/types/link.ts';
 
 interface LinksState {
   items: Link[];
@@ -72,7 +72,7 @@ function createLinksStore() {
         const newLink = await linksRepository.create(data);
         update((state) => ({
           ...state,
-          items: [newLink, ...(Array.isArray(state.items) ? state.items : [])],
+          items: [newLink, ...Array.isArray(state.items) ? state.items : []],
           error: null
         }));
         return newLink;
@@ -105,7 +105,7 @@ function createLinksStore() {
         const updatedLink = await linksRepository.update(id, data);
         update((state) => ({
           ...state,
-          items: (Array.isArray(state.items) ? state.items : []).map((link) => (link._id === id ? updatedLink : link)),
+          items: (Array.isArray(state.items) ? state.items : []).map((link) => link._id === id ? updatedLink : link),
           error: null
         }));
         return updatedLink;

@@ -1,59 +1,44 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
+
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
-  import { page } from '$app/stores';
-  import { notesStore } from '$lib/stores/notes';
-  import { listsStore } from '$lib/stores/lists';
-  import NoteCard from '$lib/components/notes/NoteCard.svelte';
-  import Button from '$lib/components/ui/Button.svelte';
-  import Input from '$lib/components/ui/Input.svelte';
-  import Tag from '$lib/components/ui/Tag.svelte';
-  import ViewLayoutToggle from '$lib/components/ui/ViewLayoutToggle.svelte';
-  import { LoadingOverlay, ErrorMessage, PageHeader, EmptyState } from '$lib/components/ui';
-  import '$lib/components/tactile/neumorphic.css';
-  import { getStoredLayout, setStoredLayout, type ViewLayout } from '$lib/utils/viewLayout';
-  import type { NoteFilters } from '$lib/types/note';
+  import { page } from '$app/state';
+  import { notesStore } from '#lib/stores/notes.ts';
+  import { listsStore } from '#lib/stores/lists.ts';
+  import NoteCard from '#lib/components/notes/NoteCard.svelte';
+  import Button from '#lib/components/ui/Button.svelte';
+  import Input from '#lib/components/ui/Input.svelte';
+  import Tag from '#lib/components/ui/Tag.svelte';
+  import ViewLayoutToggle from '#lib/components/ui/ViewLayoutToggle.svelte';
+  import { LoadingOverlay, ErrorMessage, PageHeader, EmptyState } from '#lib/components/ui/index.ts';
+  import '#lib/components/tactile/neumorphic.css';
+  import { getStoredLayout, setStoredLayout, type ViewLayout } from '#lib/utils/viewLayout.ts';
+  import type { NoteFilters } from '#lib/types/note.ts';
 
   const LAYOUT_STORAGE_KEY = 'notes-view-layout';
 
   // Filter state
-  let selectedListId = '';
-  let showArchived = false;
-  let selectedTags: string[] = [];
-  let searchQuery = '';
+  let selectedListId = $state('');
+  let showArchived = $state(false);
+  let selectedTags: string[] = $state([]);
+  let searchQuery = $state('');
   let searchDebounceTimer: ReturnType<typeof setTimeout>;
-  let showFilters = false;
+  let showFilters = $state(false);
 
   // View layout: dense list by default, overridable by hand and remembered
   // per-browser.
-  let manualLayout: ViewLayout | null = null;
+  let manualLayout = $state<ViewLayout | null>(null);
   const defaultLayout: ViewLayout = 'list';
-  let layout: ViewLayout;
-  $: layout = manualLayout ?? defaultLayout;
+  let layout: ViewLayout = $derived(manualLayout ?? defaultLayout);
 
   function handleLayoutChange(value: ViewLayout) {
     manualLayout = value;
     setStoredLayout(LAYOUT_STORAGE_KEY, value);
   }
 
-  // Count of active filters beyond search, shown as a badge on the Filters toggle
-  $: activeFilterCount = (selectedListId ? 1 : 0) + (showArchived ? 1 : 0) + selectedTags.length;
 
-  // Read listId from URL parameters
-  $: {
-    const listIdParam = $page.url.searchParams.get('listId');
-    if (listIdParam && listIdParam !== selectedListId) {
-      selectedListId = listIdParam;
-      if (typeof window !== 'undefined') {
-        loadNotes();
-      }
-    }
-  }
 
-  // Get all unique tags from notes
-  $: allTags = Array.from(
-    new Set((Array.isArray($notesStore.items) ? $notesStore.items : []).flatMap(note => note.tags || []))
-  ).sort();
 
   // Load notes and lists on mount
   onMount(async () => {
@@ -105,7 +90,7 @@
 
   function toggleTag(tag: string) {
     if (selectedTags.includes(tag)) {
-      selectedTags = selectedTags.filter(t => t !== tag);
+      selectedTags = selectedTags.filter((t) => t !== tag);
     } else {
       selectedTags = [...selectedTags, tag];
     }
@@ -138,24 +123,41 @@
     loadNotes();
   }
 
-  $: hasActiveFilters = selectedListId || showArchived || selectedTags.length > 0 || searchQuery;
+  
+  // Read listId from URL parameters
+  // Depends only on the URL and selectedListId (as the old `$:` did); the
+  // load itself is untracked so its internal reads don't re-trigger this.
+  $effect.pre(() => {
+    const listIdParam = page.url.searchParams.get('listId');
+    if (listIdParam && listIdParam !== selectedListId) {
+      selectedListId = listIdParam;
+      if (typeof window !== 'undefined') {
+        untrack(() => loadNotes());
+      }
+    }
+  });
+  // Count of active filters beyond search, shown as a badge on the Filters toggle
+  let activeFilterCount = $derived((selectedListId ? 1 : 0) + (showArchived ? 1 : 0) + selectedTags.length);
+  // Get all unique tags from notes
+  let allTags = $derived(Array.from(new Set((Array.isArray($notesStore.items) ? $notesStore.items : []).flatMap((note) => note.tags || []))).sort());
+  let hasActiveFilters = $derived(selectedListId || showArchived || selectedTags.length > 0 || searchQuery);
 </script>
 
-<svelte:head>
-  <title>Notes</title>
-</svelte:head>
+<svelte:head><title>Notes</title></svelte:head>
 
 <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 max-w-7xl">
   <PageHeader
     title="Notes"
     description="{$notesStore.items.length} {$notesStore.items.length === 1 ? 'note' : 'notes'}"
   >
-    <svelte:fragment slot="actions">
-      <!-- Hidden on mobile: the floating create button already covers this there. -->
-      <Button variant="primary" on:click={handleCreateNote} fullWidth={false} class="hidden md:inline-flex">
-        Create Note
-      </Button>
-    </svelte:fragment>
+    {#snippet actions()}
+      
+        <!-- Hidden on mobile: the floating create button already covers this there. -->
+        <Button variant="primary" on:click={handleCreateNote} fullWidth={false} class="hidden md:inline-flex">
+          Create Note
+        </Button>
+      
+      {/snippet}
   </PageHeader>
 
   <!-- Search + filters toggle -->
@@ -168,18 +170,28 @@
         on:input={handleSearchInput}
       />
     </div>
-    <ViewLayoutToggle {layout} onChange={handleLayoutChange} />
+    <ViewLayoutToggle layout={layout} onChange={handleLayoutChange} />
     <button
       type="button"
-      on:click={() => (showFilters = !showFilters)}
+      onclick={() => showFilters = !showFilters}
       aria-expanded={showFilters}
       class="flex items-center gap-2 px-4 min-h-[44px] rounded-2xl text-sm font-medium transition-all flex-shrink-0
              {showFilters || activeFilterCount > 0
                ? 'neu-pressed text-primary-700 dark:text-primary-300'
                : 'neu-raised-sm neu-interactive text-stone-700 dark:text-stone-300'}"
     >
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+      <svg
+        class="w-4 h-4"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
+        ></path>
       </svg>
       <span class="hidden sm:inline">Filters</span>
       {#if activeFilterCount > 0}
@@ -203,7 +215,7 @@
             <select
               id="list-filter"
               bind:value={selectedListId}
-              on:change={handleListFilterChange}
+              onchange={handleListFilterChange}
               class="w-full px-4 py-3 min-h-[44px] text-base rounded-2xl neu-pressed
                      text-stone-900 dark:text-stone-100
                      focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
@@ -223,7 +235,7 @@
               <input
                 type="checkbox"
                 checked={showArchived}
-                on:change={handleArchiveFilterChange}
+                onchange={handleArchiveFilterChange}
                 class="w-5 h-5 text-primary-600 border-stone-300 rounded focus:ring-primary-500"
               />
               <span class="text-sm font-medium text-stone-700 dark:text-stone-300">
@@ -235,7 +247,7 @@
           <!-- Clear filters -->
           {#if hasActiveFilters}
             <button
-              on:click={clearAllFilters}
+              onclick={clearAllFilters}
               class="text-sm sm:text-base text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium min-h-[44px] px-4"
             >
               Clear Filters
@@ -247,13 +259,13 @@
         {#if allTags.length > 0}
           <div>
             <div class="flex items-center justify-between mb-2">
-              <!-- svelte-ignore a11y-label-has-associated-control -->
+              <!-- svelte-ignore a11y_label_has_associated_control -->
               <label class="block text-sm font-medium text-stone-700 dark:text-stone-300">
                 Filter by Tags
               </label>
               {#if selectedTags.length > 0}
                 <button
-                  on:click={clearTagFilters}
+                  onclick={clearTagFilters}
                   class="text-xs text-stone-600 dark:text-stone-400 hover:text-stone-700 dark:hover:text-stone-300"
                 >
                   Clear tags
@@ -263,7 +275,7 @@
             <div class="flex flex-wrap gap-2">
               {#each allTags as tag}
                 <Tag
-                  {tag}
+                  tag={tag}
                   size="md"
                   clickable={true}
                   selected={selectedTags.includes(tag)}
@@ -292,16 +304,18 @@
       title="No notes found"
       description={hasActiveFilters ? 'Try adjusting your filters' : 'Get started by creating a new note'}
     >
-      <svelte:fragment slot="icon">
-        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-          />
-        </svg>
-      </svelte:fragment>
+      {#snippet icon()}
+                  
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+            ></path>
+          </svg>
+        
+                  {/snippet}
       {#if !hasActiveFilters}
         <Button variant="primary" on:click={handleCreateNote}>
           Create Note
@@ -312,7 +326,7 @@
     <!-- Grid: single column on mobile, 2 on tablet, 3 on desktop. List: dense stack. -->
     <div class={layout === 'grid' ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6' : 'flex flex-col gap-3'}>
       {#each Array.isArray($notesStore.items) ? $notesStore.items : [] as note (note._id)}
-        <NoteCard {note} />
+        <NoteCard note={note} />
       {/each}
     </div>
   {/if}

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { themeStore, THEME_PALETTES, PALETTE_OPTIONS } from '$lib/stores/theme';
-  import { chooseThemePalette } from '$lib/stores/themeSync';
-  import '$lib/components/tactile/neumorphic.css';
+  import { themeStore, THEME_PALETTES, PALETTE_OPTIONS } from '#lib/stores/theme.ts';
+  import { chooseThemePalette } from '#lib/stores/themeSync.ts';
+  import '#lib/components/tactile/neumorphic.css';
 </script>
 
 <!-- Color theme picker: each option previews its own brand gradient. Saved to

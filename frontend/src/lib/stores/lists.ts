@@ -1,10 +1,10 @@
 // Lists store for state management
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { writable } from 'svelte/store';
-import { listsRepository } from '$lib/repositories/lists.repository';
-import { offlineStorage } from '$lib/storage/offline';
-import type { List, CreateListData, UpdateListData } from '$lib/types/list';
+import { listsRepository } from '#lib/repositories/lists.repository.ts';
+import { offlineStorage } from '#lib/storage/offline.ts';
+import type { List, CreateListData, UpdateListData } from '#lib/types/list.ts';
 
 interface ListsState {
   items: List[];
@@ -71,7 +71,7 @@ function createListsStore() {
         const newList = await listsRepository.create(data);
         update((state) => ({
           ...state,
-          items: [newList, ...(Array.isArray(state.items) ? state.items : [])],
+          items: [newList, ...Array.isArray(state.items) ? state.items : []],
           error: null
         }));
         return newList;
@@ -95,7 +95,7 @@ function createListsStore() {
         const updatedList = await listsRepository.update(id, data);
         update((state) => ({
           ...state,
-          items: (Array.isArray(state.items) ? state.items : []).map((list) => (list._id === id ? updatedList : list)),
+          items: (Array.isArray(state.items) ? state.items : []).map((list) => list._id === id ? updatedList : list),
           error: null
         }));
         return updatedList;

@@ -9,7 +9,7 @@
   Requirements: 7.5, 7.6
 -->
 <script lang="ts">
-  import { syncService, pendingCount, isSyncing, syncErrors, isOnline } from '$lib/storage/sync';
+  import { syncService, pendingCount, isSyncing, syncErrors, isOnline } from '#lib/storage/sync.ts';
   import { fade, slide } from 'svelte/transition';
   import { onMount } from 'svelte';
 

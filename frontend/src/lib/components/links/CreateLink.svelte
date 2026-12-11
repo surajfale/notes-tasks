@@ -1,12 +1,12 @@
 <script lang="ts">
   import { createEventDispatcher, onMount } from 'svelte';
-  import { linksStore } from '$lib/stores/links';
-  import { listsStore } from '$lib/stores/lists';
-  import type { Link } from '$lib/types/link';
-  import type { SharedLink } from '$lib/utils/shareTarget';
-  import Button from '$lib/components/ui/Button.svelte';
-  import Input from '$lib/components/ui/Input.svelte';
-  import '$lib/components/tactile/neumorphic.css';
+  import { linksStore } from '#lib/stores/links.ts';
+  import { listsStore } from '#lib/stores/lists.ts';
+  import type { Link } from '#lib/types/link.ts';
+  import type { SharedLink } from '#lib/utils/shareTarget.ts';
+  import Button from '#lib/components/ui/Button.svelte';
+  import Input from '#lib/components/ui/Input.svelte';
+  import '#lib/components/tactile/neumorphic.css';
   
   const dispatch = createEventDispatcher();
   

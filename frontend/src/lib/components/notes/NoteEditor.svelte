@@ -1,10 +1,10 @@
 <script lang="ts">
   import { createEventDispatcher } from 'svelte';
-  import Button from '$lib/components/ui/Button.svelte';
-  import Input from '$lib/components/ui/Input.svelte';
-  import MarkdownEditor from '$lib/components/ui/MarkdownEditor.svelte';
-  import { listsStore } from '$lib/stores/lists';
-  import type { Note } from '$lib/types/note';
+  import Button from '#lib/components/ui/Button.svelte';
+  import Input from '#lib/components/ui/Input.svelte';
+  import MarkdownEditor from '#lib/components/ui/MarkdownEditor.svelte';
+  import { listsStore } from '#lib/stores/lists.ts';
+  import type { Note } from '#lib/types/note.ts';
 
   export let note: Note | null = null;
   export let isSubmitting = false;

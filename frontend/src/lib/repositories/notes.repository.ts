@@ -1,16 +1,16 @@
 // Notes repository
 
-import { browser } from '$app/environment';
-import { apiClient } from '$lib/api/client';
-import { API_ENDPOINTS } from '$lib/api/endpoints';
-import { offlineStorage } from '$lib/storage/offline';
-import { syncService } from '$lib/storage/sync';
+import { browser } from '$app/env';
+import { apiClient } from '#lib/api/client.ts';
+import { API_ENDPOINTS } from '#lib/api/endpoints.ts';
+import { offlineStorage } from '#lib/storage/offline.ts';
+import { syncService } from '#lib/storage/sync.ts';
 import type {
   Note,
   CreateNoteData,
   UpdateNoteData,
   NoteFilters
-} from '$lib/types/note';
+} from '#lib/types/note.ts';
 
 /**
  * Build query string from note filters

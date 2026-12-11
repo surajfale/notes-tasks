@@ -5,7 +5,7 @@
  */
 
 import { writable, get } from 'svelte/store';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 const MUTE_STORAGE_KEY = 'tactile-audio-muted';
 

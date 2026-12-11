@@ -1,6 +1,6 @@
-import { listsStore } from '$lib/stores/lists';
-import { notesStore } from '$lib/stores/notes';
-import { tasksStore } from '$lib/stores/tasks';
+import { listsStore } from '#lib/stores/lists.ts';
+import { notesStore } from '#lib/stores/notes.ts';
+import { tasksStore } from '#lib/stores/tasks.ts';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = async () => {

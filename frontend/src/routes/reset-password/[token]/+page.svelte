@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { page } from '$app/stores';
-  import { authRepository } from '$lib/repositories/auth.repository';
-  import { ErrorMessage, Button, Input } from '$lib/components/ui';
+  import { page } from '$app/state';
+  import { authRepository } from '#lib/repositories/auth.repository.ts';
+  import { ErrorMessage, Button, Input } from '#lib/components/ui/index.ts';
   import { goto } from '$app/navigation';
-  import '$lib/components/tactile/neumorphic.css';
+  import '#lib/components/tactile/neumorphic.css';
 
   let newPassword = '';
   let confirmPassword = '';
@@ -11,7 +11,7 @@
   let error: string | null = null;
   let success = false;
 
-  const token = $page.params.token;
+  const token = page.params.token;
 
   async function handleSubmit(event: Event) {
     event.preventDefault();
@@ -64,8 +64,17 @@
       <div class="rounded-md bg-green-50 p-4 dark:bg-green-900/20 border border-green-200 dark:border-green-800">
         <div class="flex">
           <div class="flex-shrink-0">
-            <svg class="h-5 w-5 text-green-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            <svg
+              class="h-5 w-5 text-green-400"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd"
+              ></path>
             </svg>
           </div>
           <div class="ml-3">

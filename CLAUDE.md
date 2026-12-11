@@ -15,7 +15,7 @@ There is no root-level build; `backend/` and `frontend/` are independent npm pro
 npm install
 npm run dev            # nodemon, auto-reload, port 3000
 npm start               # production
-npm test                 # jest --coverage (no test files currently exist in this package)
+npm test                 # jest --coverage (tests are colocated as src/**/*.test.js)
 npm run lint             # eslint src/**/*.js
 npm run lint:fix
 node src/scripts/generateVapidKeys.js   # regenerate VAPID_PUBLIC_KEY/VAPID_PRIVATE_KEY for Web Push
@@ -31,9 +31,10 @@ npm test                  # vitest --run
 npm run test:watch
 npx vitest run src/lib/utils/date.test.ts   # run a single test file
 npx vitest run -t "debounce"                # run tests matching a name
+npm run test:e2e          # Playwright: production build + real backend (needs MongoDB on :27017; see playwright.config.ts)
 ```
 
-Tests are colocated with source (`Foo.svelte` + `Foo.test.ts` in the same directory), not in a separate `tests/` tree.
+Unit tests are colocated with source (`Foo.svelte` + `Foo.test.ts` in the same directory), not in a separate `tests/` tree. Browser end-to-end tests are the exception: they live in `frontend/e2e/`, and the Playwright config starts the backend (on its own `notes-tasks-e2e` database) and a preview build itself.
 
 ### Full local dev
 `.\start-dev.ps1` (Windows) starts both servers. Otherwise run `npm run dev` in both `backend/` and `frontend/` in separate shells. Verify the backend with `curl http://localhost:3000/health`.
@@ -57,6 +58,12 @@ AI enhancement (`aiController.js` → `ollamaService.js`) is a stateless passthr
 
 ### Frontend: repository + store pattern, offline-first (`frontend/src/lib/`)
 Data flows one way through layers: **components** → **stores** (`stores/*.ts`, Svelte writables/derived) → **repositories** (`repositories/*.repository.ts`) → **API client** (`api/client.ts`, attaches JWT). Components never call `fetch`/repositories directly bypassing the store layer, and repositories never touch the DOM.
+
+SvelteKit 3 / Vite 8 conventions:
+- Import from `#lib/...` (a `package.json` subpath import) with the file extension, e.g. `#lib/stores/auth.ts`. The old `$lib` alias is gone.
+- SvelteKit options (adapter, preprocess, prerender) live in `sveltekit({...})` in `frontend/vite.config.ts`. There is no `svelte.config.js`.
+- Read routing state from `page` in `$app/state` (`$app/stores` was removed). It is only reactive in runes-mode components, so convert a legacy (`$:`/`export let`) component to runes before it reads `page`.
+- Don't add custom Rolldown chunk groups (`codeSplitting`/`manualChunks`). They stopped SvelteKit's error page from loading, and every failed page load then reloaded the page forever.
 
 Offline is not a fallback bolted on top — it's the primary write path:
 1. A mutation (create/update/delete note/task/list) is written to IndexedDB (`storage/offline.ts`) first, marked `pending`.

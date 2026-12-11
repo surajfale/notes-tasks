@@ -6,8 +6,8 @@
   import { flip } from 'svelte/animate';
   import { quintOut } from 'svelte/easing';
   import ListItem from './ListItem.svelte';
-  import { createDragReorder } from '$lib/utils/dragReorder.svelte';
-  import type { TactileList } from '$lib/types/tactileList';
+  import { createDragReorder } from '#lib/utils/dragReorder.svelte.ts';
+  import type { TactileList } from '#lib/types/tactileList.ts';
 
   interface Props {
     initialLists: TactileList[];

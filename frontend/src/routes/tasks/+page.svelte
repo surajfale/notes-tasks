@@ -1,31 +1,32 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
+
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
-  import { page } from '$app/stores';
-  import { tasksStore } from '$lib/stores/tasks';
-  import { listsStore } from '$lib/stores/lists';
-  import TaskList from '$lib/components/tasks/TaskList.svelte';
-  import Button from '$lib/components/ui/Button.svelte';
-  import ViewLayoutToggle from '$lib/components/ui/ViewLayoutToggle.svelte';
-  import { LoadingOverlay, ErrorMessage, PageHeader, EmptyState } from '$lib/components/ui';
-  import '$lib/components/tactile/neumorphic.css';
-  import { getStoredLayout, setStoredLayout, type ViewLayout } from '$lib/utils/viewLayout';
-  import type { TaskFilters, TaskPriority } from '$lib/types/task';
+  import { page } from '$app/state';
+  import { tasksStore } from '#lib/stores/tasks.ts';
+  import { listsStore } from '#lib/stores/lists.ts';
+  import TaskList from '#lib/components/tasks/TaskList.svelte';
+  import Button from '#lib/components/ui/Button.svelte';
+  import ViewLayoutToggle from '#lib/components/ui/ViewLayoutToggle.svelte';
+  import { LoadingOverlay, ErrorMessage, PageHeader, EmptyState } from '#lib/components/ui/index.ts';
+  import '#lib/components/tactile/neumorphic.css';
+  import { getStoredLayout, setStoredLayout, type ViewLayout } from '#lib/utils/viewLayout.ts';
+  import type { TaskFilters, TaskPriority } from '#lib/types/task.ts';
 
   const LAYOUT_STORAGE_KEY = 'tasks-view-layout';
 
   // Filter state
-  let selectedListId = '';
-  let completionFilter: 'all' | 'active' | 'completed' = 'all';
-  let selectedPriority: TaskPriority | '' = '';
-  let showFilters = false;
+  let selectedListId = $state('');
+  let completionFilter: 'all' | 'active' | 'completed' = $state('all');
+  let selectedPriority: TaskPriority | '' = $state('');
+  let showFilters = $state(false);
 
   // View layout: dense list by default, overridable by hand and remembered
   // per-browser.
-  let manualLayout: ViewLayout | null = null;
+  let manualLayout = $state<ViewLayout | null>(null);
   const defaultLayout: ViewLayout = 'list';
-  let layout: ViewLayout;
-  $: layout = manualLayout ?? defaultLayout;
+  let layout: ViewLayout = $derived(manualLayout ?? defaultLayout);
 
   function handleLayoutChange(value: ViewLayout) {
     manualLayout = value;
@@ -33,19 +34,9 @@
   }
 
   // Quick-add: create a task from just a title without leaving the list
-  let quickAddTitle = '';
-  let isQuickAdding = false;
+  let quickAddTitle = $state('');
+  let isQuickAdding = $state(false);
 
-  // Read listId from URL parameters
-  $: {
-    const listIdParam = $page.url.searchParams.get('listId');
-    if (listIdParam && listIdParam !== selectedListId) {
-      selectedListId = listIdParam;
-      if (typeof window !== 'undefined') {
-        loadTasks();
-      }
-    }
-  }
 
   // Load tasks and lists on mount
   onMount(async () => {
@@ -125,45 +116,60 @@
     loadTasks();
   }
 
-  $: hasActiveFilters = selectedListId || completionFilter !== 'all' || selectedPriority;
-  $: activeFilterCount = (selectedListId ? 1 : 0) + (completionFilter !== 'all' ? 1 : 0) + (selectedPriority ? 1 : 0);
 
+
+  
+  // Read listId from URL parameters
+  // Depends only on the URL and selectedListId (as the old `$:` did); the
+  // load itself is untracked so its internal reads don't re-trigger this.
+  $effect.pre(() => {
+    const listIdParam = page.url.searchParams.get('listId');
+    if (listIdParam && listIdParam !== selectedListId) {
+      selectedListId = listIdParam;
+      if (typeof window !== 'undefined') {
+        untrack(() => loadTasks());
+      }
+    }
+  });
+  let hasActiveFilters = $derived(selectedListId || completionFilter !== 'all' || selectedPriority);
+  let activeFilterCount = $derived((selectedListId ? 1 : 0) + (completionFilter !== 'all' ? 1 : 0) + (selectedPriority ? 1 : 0));
   // Group tasks by priority (optional feature)
-  $: tasksByPriority = {
-    3: (Array.isArray($tasksStore.items) ? $tasksStore.items : []).filter(t => t.priority === 3),
-    2: (Array.isArray($tasksStore.items) ? $tasksStore.items : []).filter(t => t.priority === 2),
-    1: (Array.isArray($tasksStore.items) ? $tasksStore.items : []).filter(t => t.priority === 1)
-  };
-
+  let tasksByPriority = $derived({
+    3: (Array.isArray($tasksStore.items) ? $tasksStore.items : []).filter((t) => t.priority === 3),
+    2: (Array.isArray($tasksStore.items) ? $tasksStore.items : []).filter((t) => t.priority === 2),
+    1: (Array.isArray($tasksStore.items) ? $tasksStore.items : []).filter((t) => t.priority === 1)
+  });
   // Stats
-  $: totalTasks = Array.isArray($tasksStore.items) ? $tasksStore.items.length : 0;
-  $: completedTasks = (Array.isArray($tasksStore.items) ? $tasksStore.items : []).filter(t => t.isCompleted).length;
-  $: activeTasks = totalTasks - completedTasks;
+  let totalTasks = $derived(Array.isArray($tasksStore.items) ? $tasksStore.items.length : 0);
+  let completedTasks = $derived((Array.isArray($tasksStore.items) ? $tasksStore.items : []).filter((t) => t.isCompleted).length);
+  let activeTasks = $derived(totalTasks - completedTasks);
 </script>
 
-<svelte:head>
-  <title>Tasks</title>
-</svelte:head>
+<svelte:head><title>Tasks</title></svelte:head>
 
 <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 max-w-7xl">
   <PageHeader title="Tasks">
-    <svelte:fragment slot="description">
-      {totalTasks} {totalTasks === 1 ? 'task' : 'tasks'}
-      {#if completionFilter === 'all'}
-        <span class="hidden sm:inline">· {activeTasks} active · {completedTasks} completed</span>
-      {/if}
-    </svelte:fragment>
-    <svelte:fragment slot="actions">
-      <!-- Hidden on mobile: the floating create button already covers this there. -->
-      <Button variant="primary" on:click={handleCreateTask} fullWidth={false} class="hidden md:inline-flex">
-        Create Task
-      </Button>
-    </svelte:fragment>
+    {#snippet description()}
+      
+        {totalTasks} {totalTasks === 1 ? 'task' : 'tasks'}
+        {#if completionFilter === 'all'}
+          <span class="hidden sm:inline">· {activeTasks} active · {completedTasks} completed</span>
+        {/if}
+      
+      {/snippet}
+    {#snippet actions()}
+      
+        <!-- Hidden on mobile: the floating create button already covers this there. -->
+        <Button variant="primary" on:click={handleCreateTask} fullWidth={false} class="hidden md:inline-flex">
+          Create Task
+        </Button>
+      
+      {/snippet}
   </PageHeader>
 
   <!-- Quick add + filters toggle -->
   <div class="flex gap-3 mb-4">
-    <form on:submit|preventDefault={handleQuickAdd} class="flex-1 flex gap-2">
+    <form onsubmit={(e) => { e.preventDefault(); handleQuickAdd(); }} class="flex-1 flex gap-2">
       <input
         type="text"
         bind:value={quickAddTitle}
@@ -175,18 +181,28 @@
                disabled:opacity-50"
       />
     </form>
-    <ViewLayoutToggle {layout} onChange={handleLayoutChange} />
+    <ViewLayoutToggle layout={layout} onChange={handleLayoutChange} />
     <button
       type="button"
-      on:click={() => (showFilters = !showFilters)}
+      onclick={() => showFilters = !showFilters}
       aria-expanded={showFilters}
       class="flex items-center gap-2 px-4 min-h-[44px] rounded-2xl text-sm font-medium transition-all flex-shrink-0
              {showFilters || activeFilterCount > 0
                ? 'neu-pressed text-primary-700 dark:text-primary-300'
                : 'neu-raised-sm neu-interactive text-stone-700 dark:text-stone-300'}"
     >
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+      <svg
+        class="w-4 h-4"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
+        ></path>
       </svg>
       <span class="hidden sm:inline">Filters</span>
       {#if activeFilterCount > 0}
@@ -210,30 +226,30 @@
           <select
             id="list-filter"
             bind:value={selectedListId}
-            on:change={handleListFilterChange}
+            onchange={handleListFilterChange}
             class="w-full px-4 py-3 min-h-[44px] text-base rounded-2xl neu-pressed
                    text-stone-900 dark:text-stone-100
                    focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
-          >
-            <option value="">All Lists</option>
-            {#each Array.isArray($listsStore.items) ? $listsStore.items : [] as list}
+            >
+              <option value="">All Lists</option>
+              {#each Array.isArray($listsStore.items) ? $listsStore.items : [] as list}
               <option value={list._id}>
                 {list.emoji ? `${list.emoji} ` : ''}{list.title}
               </option>
-            {/each}
-          </select>
-        </div>
+              {/each}
+            </select>
+          </div>
 
-        <!-- Completion status filter -->
-        <div class="flex-1 min-w-full sm:min-w-[180px]">
+          <!-- Completion status filter -->
+          <div class="flex-1 min-w-full sm:min-w-[180px]">
           <label for="completion-filter" class="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-2">
             Status
           </label>
-          <select
-            id="completion-filter"
-            bind:value={completionFilter}
-            on:change={handleCompletionFilterChange}
-            class="w-full px-4 py-3 min-h-[44px] text-base rounded-2xl neu-pressed
+            <select
+              id="completion-filter"
+              bind:value={completionFilter}
+              onchange={handleCompletionFilterChange}
+              class="w-full px-4 py-3 min-h-[44px] text-base rounded-2xl neu-pressed
                    text-stone-900 dark:text-stone-100
                    focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
           >
@@ -251,7 +267,7 @@
           <select
             id="priority-filter"
             bind:value={selectedPriority}
-            on:change={handlePriorityFilterChange}
+            onchange={handlePriorityFilterChange}
             class="w-full px-4 py-3 min-h-[44px] text-base rounded-2xl neu-pressed
                    text-stone-900 dark:text-stone-100
                    focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
@@ -263,18 +279,18 @@
           </select>
         </div>
 
-        <!-- Clear filters -->
-        {#if hasActiveFilters}
-          <button
-            on:click={clearAllFilters}
-            class="text-sm sm:text-base text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium min-h-[44px] px-4 sm:pb-2"
+          <!-- Clear filters -->
+          {#if hasActiveFilters}
+            <button
+              onclick={clearAllFilters}
+              class="text-sm sm:text-base text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium min-h-[44px] px-4 sm:pb-2"
           >
             Clear Filters
           </button>
-        {/if}
+          {/if}
+        </div>
       </div>
     </div>
-  </div>
   {/if}
 
   <!-- Error state -->
@@ -292,16 +308,18 @@
       title="No tasks found"
       description={hasActiveFilters ? 'Try adjusting your filters' : 'Get started by creating a new task'}
     >
-      <svelte:fragment slot="icon">
-        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
-          />
-        </svg>
-      </svelte:fragment>
+      {#snippet icon()}
+                  
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
+            ></path>
+          </svg>
+        
+                  {/snippet}
       {#if !hasActiveFilters}
         <Button variant="primary" on:click={handleCreateTask}>
           Create Task
@@ -314,7 +332,7 @@
       tasks={Array.isArray($tasksStore.items) ? $tasksStore.items : []}
       emptyMessage={hasActiveFilters ? 'No tasks match your filters' : 'No tasks found'}
       splitCompleted={completionFilter === 'all'}
-      {layout}
+      layout={layout}
     />
   {/if}
 </div>

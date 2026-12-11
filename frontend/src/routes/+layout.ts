@@ -3,9 +3,9 @@
  * Initializes authentication and theme stores on app startup
  */
 
-import { authStore } from '$lib/stores/auth';
-import { themeStore } from '$lib/stores/theme';
-import { listsStore } from '$lib/stores/lists';
+import { authStore } from '#lib/stores/auth.ts';
+import { themeStore } from '#lib/stores/theme.ts';
+import { listsStore } from '#lib/stores/lists.ts';
 
 export const ssr = false; // Disable SSR for client-side only app
 export const prerender = true;

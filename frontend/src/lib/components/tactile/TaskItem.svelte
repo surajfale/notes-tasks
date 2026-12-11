@@ -16,7 +16,7 @@
   import { cubicOut } from 'svelte/easing';
   import TactileCheckbox from './TactileCheckbox.svelte';
   import TactileContentDrawer from './TactileContentDrawer.svelte';
-  import type { TactileTask } from '$lib/types/tactileTask';
+  import type { TactileTask } from '#lib/types/tactileTask.ts';
   import './neumorphic.css';
 
   interface NoteEditorProps {

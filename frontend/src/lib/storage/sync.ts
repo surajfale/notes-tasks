@@ -6,17 +6,17 @@
  */
 
 import { writable, derived, get } from 'svelte/store';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { offlineStorage, type StoredItem } from './offline';
-import { notesRepository } from '$lib/repositories/notes.repository';
-import { tasksRepository } from '$lib/repositories/tasks.repository';
-import { listsRepository } from '$lib/repositories/lists.repository';
-import { linksRepository } from '$lib/repositories/links.repository';
-import { syncStatusService } from '$lib/stores/syncStatus';
-import type { Note } from '$lib/types/note';
-import type { Task } from '$lib/types/task';
-import type { List } from '$lib/types/list';
-import type { Link } from '$lib/types/link';
+import { notesRepository } from '#lib/repositories/notes.repository.ts';
+import { tasksRepository } from '#lib/repositories/tasks.repository.ts';
+import { listsRepository } from '#lib/repositories/lists.repository.ts';
+import { linksRepository } from '#lib/repositories/links.repository.ts';
+import { syncStatusService } from '#lib/stores/syncStatus.ts';
+import type { Note } from '#lib/types/note.ts';
+import type { Task } from '#lib/types/task.ts';
+import type { List } from '#lib/types/list.ts';
+import type { Link } from '#lib/types/link.ts';
 
 /**
  * Sync operation types
@@ -224,7 +224,7 @@ async function processSyncQueue(): Promise<void> {
   }
 
   // Update state to syncing
-  syncStateStore.update(s => ({ ...s, isSyncing: true, errors: [] }));
+  syncStateStore.update((s) => ({ ...s, isSyncing: true, errors: [] }));
 
   try {
     // Get all pending items
@@ -232,7 +232,7 @@ async function processSyncQueue(): Promise<void> {
     const totalPending = pending.notes.length + pending.tasks.length + pending.lists.length + pending.links.length;
 
     if (totalPending === 0) {
-      syncStateStore.update(s => ({
+      syncStateStore.update((s) => ({
         ...s,
         isSyncing: false,
         pendingCount: 0,
@@ -299,7 +299,7 @@ async function processSyncQueue(): Promise<void> {
     // Update pending count
     const remainingPending = await offlineStorage.getPendingCount();
 
-    syncStateStore.update(s => ({
+    syncStateStore.update((s) => ({
       ...s,
       isSyncing: false,
       pendingCount: remainingPending,
@@ -309,7 +309,7 @@ async function processSyncQueue(): Promise<void> {
 
   } catch (error: any) {
     console.error('Sync queue processing failed:', error);
-    syncStateStore.update(s => ({
+    syncStateStore.update((s) => ({
       ...s,
       isSyncing: false,
       errors: [...s.errors, `Sync failed: ${error.message}`]
@@ -323,8 +323,8 @@ async function processSyncQueue(): Promise<void> {
 async function updatePendingCount(): Promise<void> {
   try {
     const count = await offlineStorage.getPendingCount();
-    syncStateStore.update(s => ({ ...s, pendingCount: count }));
-  } catch (error) {
+    syncStateStore.update((s) => ({ ...s, pendingCount: count }));
+  } catch(error) {
     console.error('Failed to update pending count:', error);
   }
 }
@@ -338,18 +338,18 @@ function initializeSyncService(): void {
   // Set up online/offline event listeners
   window.addEventListener('online', () => {
     console.log('Network connection restored');
-    syncStateStore.update(s => ({ ...s, isOnline: true }));
+    syncStateStore.update((s) => ({ ...s, isOnline: true }));
     // Trigger sync when coming back online
     processSyncQueue();
   });
 
   window.addEventListener('offline', () => {
     console.log('Network connection lost');
-    syncStateStore.update(s => ({ ...s, isOnline: false }));
+    syncStateStore.update((s) => ({ ...s, isOnline: false }));
   });
 
   // Initialize online status
-  syncStateStore.update(s => ({ ...s, isOnline: navigator.onLine }));
+  syncStateStore.update((s) => ({ ...s, isOnline: navigator.onLine }));
 
   // Update pending count and sync status on initialization
   updatePendingCount();
@@ -397,26 +397,26 @@ export const syncService = {
    * Clear sync errors
    */
   clearErrors: () => {
-    syncStateStore.update(s => ({ ...s, errors: [] }));
+    syncStateStore.update((s) => ({ ...s, errors: [] }));
   }
 };
 
 /**
  * Derived store for online status
  */
-export const isOnline = derived(syncStateStore, $state => $state.isOnline);
+export const isOnline = derived(syncStateStore, ($state) => $state.isOnline);
 
 /**
  * Derived store for syncing status
  */
-export const isSyncing = derived(syncStateStore, $state => $state.isSyncing);
+export const isSyncing = derived(syncStateStore, ($state) => $state.isSyncing);
 
 /**
  * Derived store for pending count
  */
-export const pendingCount = derived(syncStateStore, $state => $state.pendingCount);
+export const pendingCount = derived(syncStateStore, ($state) => $state.pendingCount);
 
 /**
  * Derived store for sync errors
  */
-export const syncErrors = derived(syncStateStore, $state => $state.errors);
+export const syncErrors = derived(syncStateStore, ($state) => $state.errors);

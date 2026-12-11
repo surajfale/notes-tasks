@@ -1,10 +1,10 @@
 // Tasks store for state management
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { writable } from 'svelte/store';
-import { tasksRepository } from '$lib/repositories/tasks.repository';
-import { offlineStorage } from '$lib/storage/offline';
-import type { Task, CreateTaskData, UpdateTaskData, TaskFilters } from '$lib/types/task';
+import { tasksRepository } from '#lib/repositories/tasks.repository.ts';
+import { offlineStorage } from '#lib/storage/offline.ts';
+import type { Task, CreateTaskData, UpdateTaskData, TaskFilters } from '#lib/types/task.ts';
 
 interface TasksState {
   items: Task[];
@@ -72,7 +72,7 @@ function createTasksStore() {
         const newTask = await tasksRepository.create(data);
         update((state) => ({
           ...state,
-          items: [newTask, ...(Array.isArray(state.items) ? state.items : [])],
+          items: [newTask, ...Array.isArray(state.items) ? state.items : []],
           error: null
         }));
         return newTask;
@@ -96,7 +96,7 @@ function createTasksStore() {
         const updatedTask = await tasksRepository.update(id, data);
         update((state) => ({
           ...state,
-          items: (Array.isArray(state.items) ? state.items : []).map((task) => (task._id === id ? updatedTask : task)),
+          items: (Array.isArray(state.items) ? state.items : []).map((task) => task._id === id ? updatedTask : task),
           error: null
         }));
         return updatedTask;
@@ -140,7 +140,7 @@ function createTasksStore() {
         const updatedTask = await tasksRepository.toggleComplete(id, isCompleted);
         update((state) => ({
           ...state,
-          items: (Array.isArray(state.items) ? state.items : []).map((task) => (task._id === id ? updatedTask : task)),
+          items: (Array.isArray(state.items) ? state.items : []).map((task) => task._id === id ? updatedTask : task),
           error: null
         }));
         return updatedTask;

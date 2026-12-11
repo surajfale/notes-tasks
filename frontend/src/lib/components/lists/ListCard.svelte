@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { listsStore } from '$lib/stores/lists';
-  import { notesStore } from '$lib/stores/notes';
-  import { tasksStore } from '$lib/stores/tasks';
-  import type { List } from '$lib/types/list';
-  import '$lib/components/tactile/neumorphic.css';
+  import { listsStore } from '#lib/stores/lists.ts';
+  import { notesStore } from '#lib/stores/notes.ts';
+  import { tasksStore } from '#lib/stores/tasks.ts';
+  import type { List } from '#lib/types/list.ts';
+  import '#lib/components/tactile/neumorphic.css';
 
   export let list: List;
   export let onEdit: ((list: List) => void) | undefined = undefined;

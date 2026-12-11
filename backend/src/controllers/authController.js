@@ -186,7 +186,7 @@ const updateTheme = async (req, res, next) => {
     const user = await User.findByIdAndUpdate(
       req.user._id,
       { themePalette: req.body.themePalette },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
 
     res.json({ user: toUserResponse(user) });
