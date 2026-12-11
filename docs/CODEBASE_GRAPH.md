@@ -50,7 +50,7 @@ flowchart LR
 
 ## frontend
 
-146 files scanned, 400 internal import edges found (110 within the same layer, omitted from the diagram below for readability).
+145 files scanned, 399 internal import edges found (109 within the same layer, omitted from the diagram below for readability).
 
 ```mermaid
 flowchart LR
